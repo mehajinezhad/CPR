@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3fa">
+<meta name="color-scheme" content="light">
+<title>مدیریت احیا | CPR Manager</title>
+<style>
+/* ============================================================
+   RESET & TOKENS (LIGHT THEME)
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+:root{
+  --bg:#eef3fa;
+  --bg-2:#e4ecf7;
+  --surface:#ffffff;
+  --surface-2:#f8fafd;
+  --surface-3:#f1f5fb;
+  --line:rgba(15,23,42,.08);
+  --line-strong:rgba(15,23,42,.14);
+  --txt:#0f172a;
+  --muted:#475569;
+  --dim:#64748b;
+  --accent:#2563eb;
+  --accent-2:#0891b2;
+  --red:#dc2626;
+  --green:#16a34a;
+  --amber:#d97706;
+  --violet:#7c3aed;
+  --teal:#0d9488;
+  --r-lg:20px;
+  --r-md:16px;
+  --r-sm:12px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 20px rgba(15,23,42,.06);
+  --shadow-lg:0 4px 14px rgba(15,23,42,.06), 0 12px 32px rgba(15,23,42,.08);
+}
+html[data-lang="fa"]{--font:'Vazirmatn',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-lang="en"]{--font:'Inter',-apple-system,'Segoe UI',Roboto,system-ui,sans-serif}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--txt);
+  font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;min-height:100dvh;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+button,input{font-family:inherit}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--dim);font-size:12px;padding:18px 0}
+.hint{font-size:11.5px;color:var(--dim);margin:8px 0 0;line-height:1.65}
+
+/* ============================================================
+   BACKGROUND
+   ============================================================ */
+.bg{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1000px 520px at 85% -12%, rgba(37,99,235,.10), transparent 62%),
+    radial-gradient(760px 420px at 4% 8%, rgba(220,38,38,.07), transparent 60%),
+    radial-gradient(900px 600px at 50% 112%, rgba(8,145,178,.09), transparent 62%),
+    linear-gradient(180deg,#eef3fa 0%,#e9effa 100%);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.app-header{
+  position:sticky;top:0;z-index:40;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 14px;
+  background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.app-header::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(37,99,235,.35),rgba(8,145,178,.3),transparent);
+}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand-mark{
+  width:36px;height:36px;border-radius:12px;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(37,99,235,.14),rgba(8,145,178,.1));
+  border:1px solid rgba(37,99,235,.28);
+  color:#2563eb;
+  box-shadow:0 4px 14px rgba(37,99,235,.14);
+}
+.brand-mark svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{
+  font-size:14px;font-weight:800;letter-spacing:-.2px;color:#1e293b;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.header-actions{display:flex;align-items:center;gap:7px;flex:none}
+.icon-btn{
+  width:34px;height:34px;flex:none;display:grid;place-items:center;
+  background:#f1f5fb;border:1px solid var(--line-strong);
+  color:var(--muted);border-radius:10px;cursor:pointer;
+  transition:transform .12s,border-color .2s,color .2s,background .2s;
+}
+.icon-btn:hover{color:var(--accent);border-color:rgba(37,99,235,.32)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.muted{color:#cbd5e1}
+.lang-btn{
+  display:flex;align-items:center;gap:6px;
+  background:#f1f5fb;border:1px solid var(--line-strong);
+  color:var(--muted);border-radius:10px;padding:0 10px;height:34px;
+  font-size:11.5px;font-weight:800;letter-spacing:.4px;cursor:pointer;
+  transition:transform .12s,border-color .2s,color .2s;
+}
+.lang-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang-btn:active{transform:scale(.94)}
+.lang-btn:hover{color:var(--accent);border-color:rgba(37,99,235,.32)}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;padding:6px 11px;border-radius:20px;
+  background:rgba(220,38,38,.1);color:#b91c1c;
+  border:1px solid rgba(220,38,38,.26);white-space:nowrap;
+  transition:.25s;max-width:130px;overflow:hidden;text-overflow:ellipsis;
+}
+.status-pill::before{
+  content:'';width:6px;height:6px;border-radius:50%;flex:none;
+  background:currentColor;box-shadow:0 0 8px currentColor;
+  animation:dotPulse 1.4s infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+.status-pill.rosc{background:rgba(8,145,178,.1);color:#0e7490;border-color:rgba(8,145,178,.28)}
+.status-pill.rosc::before{animation:none}
+.status-pill.ended{background:rgba(22,163,74,.1);color:#15803d;border-color:rgba(22,163,74,.28)}
+.status-pill.ended::before{animation:none}
+.status-pill.ended-expired{background:rgba(71,85,105,.1);color:#475569;border-color:rgba(71,85,105,.28)}
+.status-pill.none{background:rgba(100,116,139,.08);color:var(--muted);border-color:var(--line-strong)}
+.status-pill.none::before{display:none}
+
+.timer-strip{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px}
+.timer-label{font-size:10.5px;color:var(--dim);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.timer-value{
+  font-size:clamp(34px,10.5vw,46px);font-weight:800;line-height:1.02;
+  letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:#0f172a;
+  text-shadow:0 0 22px rgba(37,99,235,.14);
+  transition:color .3s,text-shadow .3s;
+}
+.timer-value.frozen{color:#15803d;text-shadow:0 0 22px rgba(22,163,74,.16)}
+.timer-side{display:flex;flex-direction:column;gap:5px;padding-bottom:4px;flex:none}
+.meta-chip{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  background:#f1f5fb;border:1px solid var(--line);
+  border-radius:8px;padding:2px 8px;font-size:10px;
+}
+.meta-chip span{color:var(--dim)}
+.meta-chip b{color:#1e293b;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 0}
+.panel{display:none}
+.panel.active{display:block;animation:panelIn .22s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:15px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.card-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:800;color:#1e293b;margin-bottom:12px;
+}
+.card-title::before{
+  content:'';width:3px;height:15px;border-radius:3px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 8px rgba(37,99,235,.25);
+}
+.row{display:flex;gap:9px;align-items:center}
+.row input{flex:1;min-width:0}
+
+/* ============================================================
+   START CARD
+   ============================================================ */
+.start-card{text-align:center;padding:28px 20px}
+.start-emoji{
+  width:64px;height:64px;margin:0 auto 14px;border-radius:20px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(220,38,38,.12),rgba(37,99,235,.1));
+  border:1px solid rgba(220,38,38,.24);
+  box-shadow:0 8px 22px rgba(220,38,38,.1);
+  animation:softBeat 2.2s infinite;
+}
+.start-emoji svg{width:30px;height:30px;stroke:#dc2626;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes softBeat{0%,100%{transform:scale(1)}45%{transform:scale(1.06)}}
+.start-title{font-size:17px;font-weight:800;margin-bottom:6px;color:#0f172a}
+.start-desc{font-size:12.5px;color:var(--muted);margin-bottom:18px;line-height:1.7}
+
+/* ============================================================
+   CYCLE CARD
+   ============================================================ */
+.cycle-card{display:flex;align-items:center;gap:16px;overflow:hidden}
+.cycle-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(150px 150px at 88% 0%,rgba(37,99,235,.07),transparent 70%);
+}
+.cycle-ring-wrap{position:relative;width:94px;height:94px;flex:none}
+.cycle-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(15,23,42,.08);stroke-width:7}
+.ring-fg{
+  fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;
+  transition:stroke-dashoffset .45s linear,stroke .35s,filter .35s;
+  filter:drop-shadow(0 0 5px rgba(22,163,74,.3));
+}
+.cycle-card.warn .ring-fg{stroke:var(--amber);filter:drop-shadow(0 0 5px rgba(217,119,6,.35))}
+.cycle-card.late .ring-fg{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(220,38,38,.4))}
+.cycle-ring-text{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;
+}
+.cycle-time{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px;color:#0f172a}
+.cycle-cap{font-size:9px;color:var(--dim);font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.cycle-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;position:relative}
+.cycle-title{font-size:12.5px;font-weight:700;color:#1e293b;line-height:1.45}
+.cycle-hint{font-size:11.5px;color:var(--muted);line-height:1.55}
+.cycle-card.warn .cycle-hint{color:var(--amber)}
+.cycle-card.late .cycle-hint{color:var(--red);font-weight:700}
+
+/* ============================================================
+   QUICK GRID
+   ============================================================ */
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.quick-btn{
+  position:relative;display:flex;align-items:center;gap:11px;
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px;color:var(--txt);text-align:start;cursor:pointer;
+  transition:transform .12s,border-color .2s,box-shadow .2s;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.quick-btn::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130px 90px at 100% 0%,var(--c),transparent 70%);
+  opacity:.05;
+}
+.quick-btn:active{transform:scale(.96);border-color:var(--c)}
+.quick-ico{
+  width:34px;height:34px;flex:none;display:grid;place-items:center;
+  border-radius:10px;background:var(--c-soft);color:var(--c);
+  border:1px solid var(--c-line);
+}
+.quick-ico svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick-body{min-width:0;display:flex;flex-direction:column;gap:1px}
+.quick-title{font-size:12.5px;font-weight:700;line-height:1.35;color:#0f172a}
+.quick-sub{font-size:10.5px;color:var(--dim);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick-btn.q-due{
+  border-color:var(--red);
+  animation:qPulse 1.1s ease-in-out infinite;
+}
+@keyframes qPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.28),var(--shadow)}
+  50%{box-shadow:0 0 0 4px rgba(220,38,38,.1),var(--shadow)}
+}
+
+/* ============================================================
+   BUTTONS / INPUTS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--line-strong);background:var(--surface);
+  color:var(--txt);padding:10px 15px;border-radius:12px;
+  font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:transform .1s,background .2s,border-color .2s,box-shadow .2s;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;
+  border-color:#2563eb;box-shadow:0 6px 18px rgba(37,99,235,.28);
+}
+.btn-danger{
+  background:linear-gradient(180deg,#e11d48,#be123c);color:#fff;
+  border-color:#be123c;box-shadow:0 6px 18px rgba(190,18,60,.26);
+}
+.btn-ghost{background:var(--surface-3)}
+.btn-block{width:100%;margin-top:10px;padding:13px}
+.btn-sm{padding:7px 12px;font-size:11.5px;border-radius:9px;align-self:flex-start}
+.btn-icon{width:44px;padding:10px 0;flex:none}
+input[type="text"],input[type="number"]{
+  width:100%;background:var(--surface);
+  border:1px solid var(--line-strong);color:var(--txt);
+  border-radius:12px;padding:11px 13px;font-size:13.5px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600}
+
+/* ============================================================
+   MED CARDS
+   ============================================================ */
+.med-card{position:relative;overflow:hidden;padding-inline-start:19px;transition:border-color .3s,background .3s}
+.med-card::before{
+  content:'';position:absolute;inset-block:0;inset-inline-start:0;width:4px;
+  background:var(--c);box-shadow:0 0 10px var(--c-soft);
+}
+.med-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.med-main{min-width:0}
+.med-name{font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.35}
+.med-dose{font-size:11px;color:var(--dim);margin-top:1px}
+.med-badge{
+  font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px;
+  background:var(--c-soft);color:var(--c);border:1px solid var(--c-line);
+  white-space:nowrap;flex:none;
+}
+.med-info{font-size:11.5px;color:var(--muted);margin-top:9px;font-variant-numeric:tabular-nums;transition:color .3s}
+.med-actions{display:flex;gap:8px;margin-top:11px}
+.btn-med{
+  flex:1;background:var(--c-soft);border-color:var(--c-line);
+  color:var(--c);font-weight:800;position:relative;
+}
+.med-card.wait{border-color:var(--line)}
+.med-card.due{border-color:rgba(217,119,6,.45);background:linear-gradient(180deg,rgba(217,119,6,.045),var(--surface))}
+.med-card.due .med-info{color:var(--amber);font-weight:700}
+.med-card.late{border-color:rgba(220,38,38,.45);background:linear-gradient(180deg,rgba(220,38,38,.05),var(--surface))}
+.med-card.late .med-info{color:var(--red);font-weight:700}
+.med-card.due .btn-med,
+.med-card.late .btn-med{animation:medBlink 1s ease-in-out infinite}
+@keyframes medBlink{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px var(--c-line)}}
+.med-card.due .med-badge::after,
+.med-card.late .med-badge::after{
+  content:'🔔';margin-inline-start:4px;font-size:9px;
+  animation:bellNudge 1s ease-in-out infinite;display:inline-block;
+}
+@keyframes bellNudge{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:10px;padding:9px 0;position:relative}
+.tl-item + .tl-item{border-top:1px dashed rgba(15,23,42,.08)}
+.tl-dot{
+  width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none;
+  background:var(--dc);box-shadow:0 0 0 3px rgba(15,23,42,.03),0 0 8px var(--dc);
+}
+.tl-body{flex:1;min-width:0}
+.tl-title{font-size:12.5px;font-weight:600;color:#1e293b;line-height:1.4}
+.tl-detail{font-size:11px;color:var(--dim);word-break:break-word;line-height:1.5}
+.tl-time{
+  font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.5;
+  unicode-bidi:isolate;
+}
+.tl-time span{color:var(--dim);font-size:9.5px}
+.tl-del{
+  background:none;border:0;color:#94a3b8;font-size:17px;padding:0 2px;
+  cursor:pointer;align-self:center;flex:none;line-height:1;transition:color .2s;
+}
+.tl-del:hover{color:var(--red)}
+
+/* ============================================================
+   CAUSES
+   ============================================================ */
+.causes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cause{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 10px;border-radius:11px;
+  background:var(--surface-3);border:1px solid var(--line);
+  color:var(--muted);font-size:11.5px;cursor:pointer;
+  transition:.18s;text-align:start;font-weight:600;
+}
+.cause.on{background:rgba(22,163,74,.08);border-color:rgba(22,163,74,.36);color:#15803d}
+.cause .box{
+  width:16px;height:16px;border-radius:5px;border:1.5px solid #94a3b8;
+  flex:none;display:grid;place-items:center;font-size:10px;color:#16a34a;transition:.18s;
+}
+.cause.on .box{border-color:#16a34a;background:rgba(22,163,74,.18)}
+
+/* ============================================================
+   LEARN / EDUCATION
+   ============================================================ */
+.learn-intro{
+  background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(8,145,178,.04));
+  border:1px solid rgba(37,99,235,.16);
+  border-radius:var(--r-lg);
+  padding:14px 16px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.learn-intro-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:800;color:#1e293b;margin-bottom:5px;
+}
+.learn-intro-title span:first-child{font-size:18px}
+.learn-intro-desc{
+  font-size:11.5px;color:var(--muted);line-height:1.65;
+}
+.learn-section{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  margin-bottom:9px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+.learn-section[open]{border-color:rgba(37,99,235,.22);box-shadow:var(--shadow-lg)}
+.learn-summary{
+  padding:12px 14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+  font-weight:700;
+  font-size:12.5px;
+  color:#1e293b;
+  transition:background .15s;
+}
+.learn-summary::-webkit-details-marker{display:none}
+.learn-summary:hover{background:var(--surface-3)}
+.learn-icon{
+  font-size:16px;
+  width:30px;height:30px;
+  border-radius:9px;
+  display:grid;place-items:center;
+  background:rgba(37,99,235,.08);
+  border:1px solid rgba(37,99,235,.14);
+  flex:none;
+}
+.learn-title{flex:1;min-width:0;line-height:1.4}
+.learn-chevron{
+  width:20px;height:20px;flex:none;
+  display:grid;place-items:center;
+  color:var(--dim);
+  transition:transform .25s,color .2s;
+}
+.learn-chevron svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.learn-section[open] .learn-chevron{transform:rotate(180deg);color:var(--accent)}
+.learn-body{
+  padding:4px 14px 14px;
+  border-top:1px solid var(--line);
+  animation:learnOpen .2s ease;
+}
+@keyframes learnOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.learn-list{list-style:none;padding:0;margin:6px 0 0}
+.learn-list li{
+  position:relative;
+  padding:6px 0;
+  padding-inline-start:20px;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--txt);
+  border-bottom:1px dashed rgba(15,23,42,.05);
+}
+.learn-list li:last-child{border-bottom:0}
+.learn-list li::before{
+  content:'•';
+  position:absolute;
+  inset-inline-start:4px;top:6px;
+  color:var(--accent);font-weight:900;font-size:15px;line-height:1.4;
+}
+
+.learn-steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:step}
+.learn-steps li{
+  position:relative;
+  padding:8px 0;
+  padding-inline-start:32px;
+  font-size:12px;
+  line-height:1.65;
+  color:var(--txt);
+  counter-increment:step;
+  border-bottom:1px dashed rgba(15,23,42,.05);
+}
+.learn-steps li:last-child{border-bottom:0}
+.learn-steps li::before{
+  content:counter(step);
+  position:absolute;
+  inset-inline-start:0;top:8px;
+  width:22px;height:22px;
+  border-radius:7px;
+  background:rgba(37,99,235,.1);
+  color:var(--accent);
+  font-size:11px;font-weight:800;
+  display:grid;place-items:center;
+}
+
+.learn-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px}
+.learn-table th{
+  background:var(--surface-3);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  text-align:start;
+  padding:8px 7px;
+  border-bottom:1px solid var(--line-strong);
+  line-height:1.4;
+}
+.learn-table td{
+  padding:9px 7px;
+  border-bottom:1px solid var(--line);
+  color:var(--txt);
+  font-size:11px;
+  line-height:1.55;
+  vertical-align:top;
+}
+.learn-table tr:last-child td{border-bottom:0}
+.learn-table tr:nth-child(even) td{background:rgba(37,99,235,.02)}
+.learn-table td:first-child{font-weight:800;color:#1e293b}
+
+.learn-note{
+  background:rgba(217,119,6,.06);
+  border:1px solid rgba(217,119,6,.2);
+  border-radius:10px;
+  padding:9px 11px;
+  font-size:11px;
+  color:#78350f;
+  margin-top:10px;
+  line-height:1.65;
+}
+.learn-note b{color:#7c2d12}
+
+.learn-sub{
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--accent);
+  margin:12px 0 4px;
+  padding-inline-start:2px;
+  letter-spacing:.2px;
+}
+
+/* ============================================================
+   REPORT
+   ============================================================ */
+.report{
+  background:var(--surface-3);border:1px solid var(--line);
+  border-radius:12px;padding:14px;font-size:11.5px;line-height:1.95;
+  white-space:pre-wrap;word-break:break-word;color:#334155;
+  max-height:52vh;overflow:auto;margin:0;font-family:inherit;
+}
+.danger-zone{border-color:rgba(220,38,38,.24)}
+
+/* ============================================================
+   TAB BAR (with credit row)
+   ============================================================ */
+.tabbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;
+  display:flex;flex-direction:column;
+  background:rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar-credit{
+  padding:5px 12px;
+  font-size:9px;
+  line-height:1.45;
+  text-align:center;
+  color:var(--dim);
+  border-bottom:1px solid var(--line);
+  background:rgba(248,250,252,.7);
+}
+.tabbar-row{
+  display:flex;
+  align-items:stretch;
+  gap:2px;
+  padding:6px;
+}
+.tabbar-row button{
+  flex:1;
+  background:none;border:0;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:3px 0;cursor:pointer;font-size:9px;font-weight:700;
+  transition:color .2s;position:relative;
+}
+.tab-ico{
+  width:42px;height:25px;display:grid;place-items:center;
+  border-radius:9px;transition:.22s;
+}
+.tab-ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar-row button.active{color:var(--accent)}
+.tabbar-row button.active .tab-ico{
+  background:linear-gradient(180deg,rgba(37,99,235,.14),rgba(8,145,178,.07));
+  box-shadow:0 0 12px rgba(37,99,235,.14);
+}
+
+/* ============================================================
+   FAB (New CPR)
+   ============================================================ */
+.fab{
+  position:fixed;bottom:calc(112px + env(safe-area-inset-bottom));
+  inset-inline-end:16px;z-index:45;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 17px;border:0;border-radius:30px;
+  background:linear-gradient(135deg,#2563eb,#0891b2);
+  color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;
+  cursor:pointer;
+  box-shadow:0 10px 26px rgba(37,99,235,.35);
+  transition:transform .15s,box-shadow .2s;
+}
+.fab:hover{box-shadow:0 12px 32px rgba(37,99,235,.42)}
+.fab:active{transform:scale(.95)}
+.fab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(15,23,42,.38);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:fadeIn .18s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px 22px 0 0;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  width:100%;max-width:440px;max-height:88vh;overflow:auto;
+  box-shadow:0 -20px 60px rgba(15,23,42,.22);
+  animation:slideUp .28s cubic-bezier(.2,.9,.3,1.15);
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@media(min-width:520px){
+  .modal-backdrop{align-items:center;padding:20px}
+  .modal{border-radius:20px;padding:22px;animation:popIn .22s ease}
+  @keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+}
+.modal-title{font-size:16px;font-weight:800;margin-bottom:14px;color:#0f172a}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.65}
+
+/* ============================================================
+   CHIPS
+   ============================================================ */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  flex:1;min-width:calc(50% - 5px);
+  background:var(--surface-3);border:1px solid var(--line-strong);
+  color:var(--txt);border-radius:12px;padding:12px 14px;
+  font-size:12.5px;font-weight:700;cursor:pointer;text-align:start;
+  transition:.18s;
+  display:flex;align-items:center;gap:8px;
+}
+.chip:hover{border-color:var(--accent);background:rgba(37,99,235,.06)}
+.chip:active{transform:scale(.97)}
+.chip.full{min-width:100%}
+.chip-emoji{font-size:16px;line-height:1}
+
+/* ============================================================
+   LANGUAGE OPTIONS
+   ============================================================ */
+.lang-options{display:flex;flex-direction:column;gap:9px}
+.lang-option{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface-3);border:1px solid var(--line-strong);
+  border-radius:14px;padding:12px 14px;color:var(--txt);
+  cursor:pointer;font-size:13.5px;font-weight:700;transition:.18s;
+}
+.lang-option.active{border-color:var(--accent);background:rgba(37,99,235,.08)}
+.lang-flag{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.24);
+  font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--accent);
+}
+.lang-name{flex:1;text-align:start}
+.lang-check{color:var(--green);font-weight:800;font-size:15px}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+#toasts{
+  position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));
+  left:0;right:0;z-index:120;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  pointer-events:none;padding:0 16px;
+}
+.toast{
+  display:flex;align-items:center;gap:8px;
+  background:#1e293b;color:#e2e8f0;
+  border:1px solid rgba(37,99,235,.4);
+  border-radius:12px;padding:9px 16px;font-size:12.5px;font-weight:700;
+  box-shadow:0 12px 32px rgba(15,23,42,.32);
+  opacity:0;transform:translateY(12px);transition:.25s;
+  max-width:92vw;text-align:center;
+}
+.toast::before{content:'✓';color:#38bdf8;font-weight:800}
+.toast.show{opacity:1;transform:none}
+
+/* ============================================================
+   A11Y / MOTION
+   ============================================================ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+      </span>
+      <span class="brand-name" data-i18n="appTitle">مدیریت احیا</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundBtn" aria-label="sound">
+        <svg id="soundIconOn" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+      </button>
+      <button class="lang-btn" id="langBtn" aria-label="Language">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <span id="langLabel">FA</span>
+      </button>
+      <span class="status-pill" id="statusPill">در حال احیا</span>
+    </div>
+  </div>
+
+  <div class="timer-strip">
+    <div class="timer-main">
+      <div class="timer-label" data-i18n="arrestDuration">مدت ایست قلبی</div>
+      <div class="timer-value" id="elapsed">00:00:00</div>
+    </div>
+    <div class="timer-side">
+      <div class="meta-chip"><span data-i18n="arrestTime">زمان ایست</span><b id="arrestClock">--:--</b></div>
+      <div class="meta-chip"><span data-i18n="cycle">چرخه</span><b id="cycleNo">۰</b></div>
+      <div class="meta-chip"><span data-i18n="nowLabel">ساعت</span><b id="nowClock">--:--</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MAIN ===================== -->
+<main class="wrap">
+
+  <!-- ---------- DASHBOARD ---------- -->
+  <section class="panel active" data-panel="dash">
+    <div class="card start-card" id="startCard">
+      <div class="start-emoji">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.5 12c-2 4.4-9.5 9-9.5 9Z"/></svg>
+      </div>
+      <div class="start-title" data-i18n="startPromptTitle">آماده شروع احیا</div>
+      <div class="start-desc" data-i18n="startPromptDesc">با زدن دکمه زیر، زمان‌سنج ایست قلبی و ثبت رویدادها آغاز می‌شود.</div>
+      <button class="btn btn-primary btn-block" id="startPromptBtn" data-i18n="startBtn">شروع احیا</button>
+    </div>
+
+    <div class="card cycle-card hidden" id="cycleCard">
+      <div class="cycle-ring-wrap">
+        <svg class="cycle-ring" viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+          <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="44"></circle>
+        </svg>
+        <div class="cycle-ring-text">
+          <div class="cycle-time" id="cycleLeft">02:00</div>
+          <div class="cycle-cap" data-i18n="cycleCap">چرخه</div>
+        </div>
+      </div>
+      <div class="cycle-info">
+        <div class="cycle-title" data-i18n="cycleTitle">چرخه ۲ دقیقه‌ای فشردن قفسه سینه</div>
+        <div class="cycle-hint" id="cycleHint">—</div>
+        <button class="btn btn-ghost btn-sm" id="newCycleBtn" data-i18n="newCycle">چرخه جدید</button>
+      </div>
+    </div>
+
+    <div class="quick-grid hidden" id="quickGrid"></div>
+
+    <div class="card">
+      <div class="card-title" data-i18n="recentEvents">آخرین رویدادها</div>
+      <div class="timeline" id="lastEvents"></div>
+    </div>
+  </section>
+
+  <!-- ---------- LEARN ---------- -->
+  <section class="panel" data-panel="learn">
+    <div class="learn-intro">
+      <div class="learn-intro-title">
+        <span>📚</span>
+        <span data-i18n="learnIntroTitle">راهنمای جامع احیا</span>
+      </div>
+      <div class="learn-intro-desc" data-i18n="learnIntroDesc">مرجع سریع بر پایه گایدلاین‌های ACLS/BLS برای تیم درمان — قابل استفاده در بالین.</div>
+    </div>
+    <div id="learnContent"></div>
+  </section>
+
+  <!-- ---------- MEDS ---------- -->
+  <section class="panel" data-panel="meds">
+    <div id="medList"></div>
+    <div class="card">
+      <div class="card-title" data-i18n="medOtherTitle">ثبت داروی دیگر</div>
+      <div class="row">
+        <input type="text" id="customMed" data-i18n-ph="medOtherPlaceholder" placeholder="نام و دوز دارو…">
+        <button class="btn btn-primary" id="customMedBtn" data-i18n="record">ثبت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- EVENTS ---------- -->
+  <section class="panel" data-panel="events">
+    <div class="card">
+      <div class="card-title" data-i18n="noteTitle">ثبت یادداشت / رویداد</div>
+      <div class="row">
+        <input type="text" id="noteInput" data-i18n-ph="notePlaceholder" placeholder="مثلاً: لوله‌گذاری داخل تراشه انجام شد">
+        <button class="btn btn-primary" id="noteBtn" data-i18n="add">افزودن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" data-i18n="causesTitle">علل قابل برگشت (۴H / ۴T)</div>
+      <div class="causes" id="causes"></div>
+      <p class="hint" data-i18n="causesHint">هر عللی که بررسی/رفع شده را علامت بزنید.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title" data-i18n="timelineTitle">خط زمانی کامل</div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ---------- REPORT ---------- -->
+  <section class="panel" data-panel="report">
+    <div class="card">
+      <div class="card-title" data-i18n="handoffTitle">گزارش تحویل (Handoff)</div>
+      <pre class="report" id="reportBox">—</pre>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="copyBtn" style="flex:1" data-i18n="copyReport">کپی گزارش</button>
+        <button class="btn btn-ghost" id="endBtn">پایان احیا</button>
+      </div>
+    </div>
+
+    <div class="card danger-zone">
+      <div class="card-title" data-i18n="newCaseTitle">مورد جدید</div>
+      <p class="hint" data-i18n="newCaseHint">تمام اطلاعات جلسه فعلی از حافظه مرورگر پاک می‌شود.</p>
+      <button class="btn btn-danger btn-block" id="resetBtn" data-i18n="startNewCase">شروع مورد جدید</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FAB ===================== -->
+<button class="fab hidden" id="newCprFab">
+  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  <span data-i18n="newCpr">CPR جدید</span>
+</button>
+
+<!-- ===================== TAB BAR ===================== -->
+<nav class="tabbar">
+  <div class="tabbar-credit" data-i18n="credit">طراح: محمد اسماعیل حاجی‌نژاد، دکتری آموزش پزشکی، استادیار دانشگاه علوم پزشکی بوشهر، گروه هوشبری</div>
+  <div class="tabbar-row">
+    <button data-tab="dash" class="active">
+      <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M3 12h3.5l2.5-7 4.5 14 2.5-7H21"/></svg></span>
+      <span data-i18n="tabDash">داشبورد</span>
+    </button>
+    <button data-tab="learn">
+      <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5v-13z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></span>
+      <span data-i18n="tabLearn">آموزش</span>
+    </button>
+    <button data-tab="meds">
+      <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M12 8.5v7"/></svg></span>
+      <span data-i18n="tabMeds">داروها</span>
+    </button>
+    <button data-tab="events">
+      <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12M3.5 6.5h.01M3.5 12h.01M3.5 17.5h.01"/></svg></span>
+      <span data-i18n="tabEvents">رویدادها</span>
+    </button>
+    <button data-tab="report">
+      <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5V7.5h5"/></svg></span>
+      <span data-i18n="tabReport">گزارش</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-backdrop hidden" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const pad = n => String(n).padStart(2, '0');
+const uid = () => Math.random().toString(36).slice(2, 9);
+const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+
+let lang = 'fa';
+
+function num(v) {
+  const s = String(v);
+  return lang === 'fa' ? s.replace(/\d/g, d => FA_DIGITS[+d]) : s;
+}
+function t(key, vars) {
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.fa[key] ?? key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+function L(obj) {
+  if (obj == null) return '';
+  return obj[lang] ?? obj.fa ?? String(obj);
+}
+function hexToRgba(hex, a) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function hms(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  return num(pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60));
+}
+function mmss(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  return num(pad(Math.floor(s / 60)) + ':' + pad(s % 60));
+}
+function clockOf(ts) {
+  const d = new Date(ts);
+  return num(pad(d.getHours()) + ':' + pad(d.getMinutes()));
+}
+
+/* ============================================================
+   LANGUAGES
+   ============================================================ */
+const LANGS = [
+  { code: 'fa', name: 'فارسی',  short: 'FA', dir: 'rtl' },
+  { code: 'en', name: 'English', short: 'EN', dir: 'ltr' }
+];
+
+const I18N = {
+  fa: {
+    appTitle: 'مدیریت احیا',
+    statusActive: 'در حال احیا', statusEnded: 'پایان یافته', statusRosc: 'ROSC', statusNone: 'آماده',
+    arrestDuration: 'مدت ایست قلبی', arrestTime: 'زمان ایست', cycle: 'چرخه', nowLabel: 'ساعت',
+    cycleTitle: 'چرخه ۲ دقیقه‌ای فشردن قفسه سینه', cycleCap: 'چرخه', newCycle: 'چرخه جدید',
+    cycleHintRemaining: 'تا بررسی ریتم {time} باقی مانده',
+    cycleHintOverdue: 'زمان بررسی ریتم فرا رسیده ({time} گذشته)',
+    cycleHintEnded: 'عملیات احیا پایان یافته است',
+    recentEvents: 'آخرین رویدادها',
+    quickShock: 'شوک', quickEpi: 'اپی‌نفرین ۱mg', quickAmio: 'آمیودارون',
+    quickRhythm: 'بررسی ریتم', quickAirway: 'راه هوایی', quickAccess: 'دسترسی عروقی',
+    subShock: '{n} بار ثبت شده', subEpi: '{n} دوز ثبت شده', subAmio: '{n} دوز ثبت شده',
+    subRhythm: 'ثبت ریتم و چرخه جدید', subAirway: 'ثبت مدیریت راه هوایی', subAccess: 'IV / IO',
+    medOtherTitle: 'ثبت داروی دیگر', medOtherPlaceholder: 'نام و دوز دارو…', record: 'ثبت',
+    noteTitle: 'ثبت یادداشت / رویداد', notePlaceholder: 'مثلاً: لوله‌گذاری داخل تراشه انجام شد', add: 'افزودن',
+    causesTitle: 'علل قابل برگشت (۴H / ۴T)', causesHint: 'هر عللی که بررسی/رفع شده را علامت بزنید.',
+    timelineTitle: 'خط زمانی کامل', emptyEvents: 'هنوز رویدادی ثبت نشده است',
+    handoffTitle: 'گزارش تحویل (Handoff)', copyReport: 'کپی گزارش',
+    endCpr: 'پایان احیا', resumeCpr: 'ادامه احیا',
+    newCaseTitle: 'مورد جدید', newCaseHint: 'تمام اطلاعات جلسه فعلی از حافظه مرورگر پاک می‌شود.',
+    startNewCase: 'شروع مورد جدید',
+    startPromptTitle: 'آماده شروع احیا',
+    startPromptDesc: 'با زدن دکمه زیر، زمان‌سنج ایست قلبی و ثبت رویدادها آغاز می‌شود.',
+    startBtn: 'شروع احیا',
+    startModalTitle: 'شروع عملیات احیا',
+    startMinutesLabel: 'ایست قلبی چند دقیقه پیش رخ داده است؟',
+    startPreview: 'زمان تخمینی ایست قلبی: {time}',
+    shockModalTitle: 'ثبت شوک', shockEnergyLabel: 'انرژی دفیبریلاسیون را انتخاب کنید:',
+    shocksRecorded: 'شوک‌های ثبت‌شده تاکنون: {n}',
+    rhythmModalTitle: 'بررسی ریتم', rhythmChoose: 'ریتم فعلی را انتخاب کنید:',
+    airwayModalTitle: 'راه هوایی', accessModalTitle: 'دسترسی عروقی',
+    endModalTitle: 'پایان عملیات احیا',
+    outcomeChoose: 'نتیجه نهایی احیا را انتخاب کنید:',
+    endModalText: 'آیا از پایان احیا مطمئن هستید؟ زمان‌سنج متوقف می‌شود.',
+    newCaseModalTitle: 'شروع مورد جدید',
+    newCaseModalText: 'تمام اطلاعات جلسه فعلی پاک خواهد شد. مطمئن هستید؟',
+    newCpr: 'CPR جدید',
+    newCprTitle: 'شروع CPR جدید',
+    newCprText: 'جلسه فعلی پاک شده و یک CPR جدید آغاز می‌شود. ادامه می‌دهید؟',
+    yesContinue: 'بله، ادامه', cancel: 'انصراف',
+    langModalTitle: 'انتخاب زبان', langChoose: 'زبان مورد نظر خود را انتخاب کنید:',
+    toastStarted: 'عملیات احیا آغاز شد', toastLogged: 'ثبت شد: {name}',
+    toastUndoMed: 'آخرین دوز حذف شد', toastShock: 'شوک {n} ژول ثبت شد',
+    toastCycle: 'چرخه {n} آغاز شد', toastRosc: 'بازگشت گردش خون ثبت شد',
+    toastRhythm: 'ریتم ثبت شد: {name}', toastNote: 'یادداشت ثبت شد',
+    toastDeleted: 'رویداد حذف شد', toastCantDeleteStart: 'رویداد شروع قابل حذف نیست',
+    toastCopied: 'گزارش کپی شد', toastCopyFailed: 'کپی ناموفق بود',
+    toastEnded: 'احیا پایان یافت', toastRestored: 'جلسه قبلی بازیابی شد',
+    toastResumed: 'احیا مجدداً فعال شد', toastLangChanged: 'زبان تغییر کرد',
+    toastStartFirst: 'ابتدا عملیات احیا را شروع کنید',
+    toastSoundOn: 'صدا روشن شد', toastSoundOff: 'صدا خاموش شد',
+    notLoggedYet: 'هنوز ثبت نشده است', doseCount: '{n}×', addDose: '＋ ثبت دوز',
+    nextDoseIn: 'دوز بعدی تا {time} دیگر',
+    nextDoseNow: 'هم‌اکنون قابل تجویز — تا {time} دیگر',
+    nextDoseOverdue: 'دوز بعدی عقب افتاده — {time} گذشته',
+    lastDoseAgo: 'آخرین دوز {time} پیش ({clock})',
+    joules: '{n} ژول',
+    evStart: 'شروع احیا', evStartDetail: 'زمان ایست قلبی',
+    evEnd: 'پایان احیا', evMed: 'دارو: {name}', evShock: 'شوک دفیبریلاسیون',
+    evRhythm: 'بررسی ریتم', evCycle: 'شروع چرخه {n}', evCycleDetail: 'فشردن قفسه سینه',
+    evAirway: 'راه هوایی', evAccess: 'دسترسی عروقی',
+    evRosc: 'بازگشت گردش خون (ROSC)', evRoscDetail: 'بررسی نبض و فشار خون',
+    evNote: 'یادداشت', evResume: 'ادامه احیا',
+    reportTitle: 'گزارش عملیات احیا (CPR)',
+    reportArrestTime: 'زمان ایست قلبی', reportEndTime: 'زمان پایان',
+    reportDuration: 'مدت احیا', reportCycles: 'تعداد چرخه‌های فشردن قفسه سینه', reportStatus: 'وضعیت',
+    reportOutcome: 'نتیجه احیا',
+    reportShocks: 'شوک‌ها', reportShocksNone: 'ندارد', reportShocksCount: '{n} بار',
+    reportMeds: 'داروهای تجویز شده', reportMedsNone: 'ندارد',
+    reportCausesChecked: 'علل قابل برگشت بررسی‌شده',
+    reportAirway: 'راه هوایی', reportAccess: 'دسترسی عروقی', reportTimeline: 'خط زمانی رویدادها',
+    tabDash: 'داشبورد', tabLearn: 'آموزش', tabMeds: 'داروها', tabEvents: 'رویدادها', tabReport: 'گزارش',
+    credit: 'طراح: محمد اسماعیل حاجی‌نژاد، دکتری آموزش پزشکی، استادیار دانشگاه علوم پزشکی بوشهر، گروه هوشبری',
+    learnIntroTitle: 'راهنمای جامع احیا',
+    learnIntroDesc: 'مرجع سریع بر پایه گایدلاین‌های ACLS/BLS برای تیم درمان — قابل استفاده در بالین.'
+  },
+  en: {
+    appTitle: 'CPR Manager',
+    statusActive: 'In progress', statusEnded: 'Ended', statusRosc: 'ROSC', statusNone: 'Ready',
+    arrestDuration: 'Arrest duration', arrestTime: 'Arrest time', cycle: 'Cycle', nowLabel: 'Now',
+    cycleTitle: '2-minute chest compression cycle', cycleCap: 'Cycle', newCycle: 'New cycle',
+    cycleHintRemaining: 'Rhythm check in {time}',
+    cycleHintOverdue: 'Rhythm check due ({time} overdue)',
+    cycleHintEnded: 'CPR has ended',
+    recentEvents: 'Recent events',
+    quickShock: 'Shock', quickEpi: 'Epinephrine 1 mg', quickAmio: 'Amiodarone',
+    quickRhythm: 'Rhythm check', quickAirway: 'Airway', quickAccess: 'Vascular access',
+    subShock: '{n} recorded', subEpi: '{n} doses recorded', subAmio: '{n} doses recorded',
+    subRhythm: 'Record rhythm & new cycle', subAirway: 'Record airway management', subAccess: 'IV / IO',
+    medOtherTitle: 'Record other medication', medOtherPlaceholder: 'Name and dose…', record: 'Record',
+    noteTitle: 'Log note / event', notePlaceholder: 'e.g. Endotracheal intubation performed', add: 'Add',
+    causesTitle: 'Reversible causes (4H / 4T)',
+    causesHint: 'Check each cause that has been evaluated or addressed.',
+    timelineTitle: 'Full timeline', emptyEvents: 'No events recorded yet',
+    handoffTitle: 'Handoff report', copyReport: 'Copy report',
+    endCpr: 'End CPR', resumeCpr: 'Resume CPR',
+    newCaseTitle: 'New case', newCaseHint: 'All data from the current session will be cleared from browser storage.',
+    startNewCase: 'Start new case',
+    startPromptTitle: 'Ready to start CPR',
+    startPromptDesc: 'Tap the button below to start the arrest timer and event logging.',
+    startBtn: 'Start CPR',
+    startModalTitle: 'Start CPR',
+    startMinutesLabel: 'How many minutes ago did the arrest occur?',
+    startPreview: 'Estimated arrest time: {time}',
+    shockModalTitle: 'Record shock', shockEnergyLabel: 'Select defibrillation energy:',
+    shocksRecorded: 'Shocks recorded so far: {n}',
+    rhythmModalTitle: 'Rhythm check', rhythmChoose: 'Select the current rhythm:',
+    airwayModalTitle: 'Airway', accessModalTitle: 'Vascular access',
+    endModalTitle: 'End CPR',
+    outcomeChoose: 'Select the final outcome:',
+    endModalText: 'Are you sure you want to end CPR? The timer will stop.',
+    newCaseModalTitle: 'Start new case',
+    newCaseModalText: 'All data from the current session will be cleared. Are you sure?',
+    newCpr: 'New CPR',
+    newCprTitle: 'Start new CPR',
+    newCprText: 'The current session will be cleared and a new CPR will begin. Continue?',
+    yesContinue: 'Yes, continue', cancel: 'Cancel',
+    langModalTitle: 'Select language', langChoose: 'Choose your preferred language:',
+    toastStarted: 'CPR session started', toastLogged: 'Recorded: {name}',
+    toastUndoMed: 'Last dose removed', toastShock: 'Shock {n} J recorded',
+    toastCycle: 'Cycle {n} started', toastRosc: 'ROSC recorded',
+    toastRhythm: 'Rhythm recorded: {name}', toastNote: 'Note recorded',
+    toastDeleted: 'Event deleted', toastCantDeleteStart: 'The start event cannot be deleted',
+    toastCopied: 'Report copied', toastCopyFailed: 'Copy failed',
+    toastEnded: 'CPR ended', toastRestored: 'Previous session restored',
+    toastResumed: 'CPR resumed', toastLangChanged: 'Language changed',
+    toastStartFirst: 'Start a CPR session first',
+    toastSoundOn: 'Sound on', toastSoundOff: 'Sound off',
+    notLoggedYet: 'Not recorded yet', doseCount: '{n}×', addDose: '+ Add dose',
+    nextDoseIn: 'Next dose in {time}',
+    nextDoseNow: 'Ready now — window closes in {time}',
+    nextDoseOverdue: 'Next dose overdue by {time}',
+    lastDoseAgo: 'Last dose {time} ago ({clock})',
+    joules: '{n} J',
+    evStart: 'CPR started', evStartDetail: 'Time of arrest',
+    evEnd: 'CPR ended', evMed: 'Medication: {name}', evShock: 'Defibrillation shock',
+    evRhythm: 'Rhythm check', evCycle: 'Cycle {n} started', evCycleDetail: 'Chest compressions',
+    evAirway: 'Airway', evAccess: 'Vascular access',
+    evRosc: 'Return of spontaneous circulation (ROSC)', evRoscDetail: 'Pulse and blood pressure check',
+    evNote: 'Note', evResume: 'CPR resumed',
+    reportTitle: 'CPR Report',
+    reportArrestTime: 'Arrest time', reportEndTime: 'End time',
+    reportDuration: 'CPR duration', reportCycles: 'Compression cycles', reportStatus: 'Status',
+    reportOutcome: 'Outcome',
+    reportShocks: 'Shocks', reportShocksNone: 'None', reportShocksCount: '{n} shocks',
+    reportMeds: 'Medications administered', reportMedsNone: 'None',
+    reportCausesChecked: 'Reversible causes evaluated',
+    reportAirway: 'Airway', reportAccess: 'Vascular access', reportTimeline: 'Event timeline',
+    tabDash: 'Dashboard', tabLearn: 'Learn', tabMeds: 'Meds', tabEvents: 'Events', tabReport: 'Report',
+    credit: 'Designed by: Mohammad Esmail Haji-Nejad, PhD in Medical Education, Assistant Professor, Bushehr University of Medical Sciences, Department of Anesthesia',
+    learnIntroTitle: 'Comprehensive Resuscitation Guide',
+    learnIntroDesc: 'A quick clinical reference based on ACLS/BLS guidelines for the healthcare team.'
+  }
+};
+
+/* ============================================================
+   DATA
+   ============================================================ */
+const DRUGS = [
+  { id:'epi', color:'#dc2626', interval:[3,5],
+    name:{fa:'اپی‌نفرین (آدرنالین)', en:'Epinephrine (Adrenaline)'},
+    dose:{fa:'۱ میلی‌گرم IV/IO', en:'1 mg IV/IO'} },
+  { id:'amio', color:'#7c3aed', interval:null,
+    name:{fa:'آمیودارون', en:'Amiodarone'},
+    dose:{fa:'۳۰۰ mg دوز اول / ۱۵۰ mg دوم', en:'300 mg first / 150 mg second'} },
+  { id:'lido', color:'#0284c7', interval:null,
+    name:{fa:'لیدوکائین', en:'Lidocaine'},
+    dose:{fa:'۱ تا ۱٫۵ mg/kg', en:'1–1.5 mg/kg'} },
+  { id:'bicarb', color:'#16a34a', interval:null,
+    name:{fa:'بی‌کربنات سدیم', en:'Sodium Bicarbonate'},
+    dose:{fa:'۱ mEq/kg IV', en:'1 mEq/kg IV'} },
+  { id:'ca', color:'#ca8a04', interval:null,
+    name:{fa:'گلوکونات کلسیم', en:'Calcium Gluconate'},
+    dose:{fa:'۱ گرم IV', en:'1 g IV'} },
+  { id:'mg', color:'#db2777', interval:null,
+    name:{fa:'سولفات منیزیم', en:'Magnesium Sulfate'},
+    dose:{fa:'۱ تا ۲ گرم (تورساد) IV', en:'1–2 g (torsades) IV'} },
+  { id:'dext', color:'#ca8a04', interval:null,
+    name:{fa:'دکستروز ۵۰٪', en:'Dextrose 50%'},
+    dose:{fa:'۵۰ میلی‌لیتر IV', en:'50 mL IV'} },
+  { id:'atro', color:'#0d9488', interval:null,
+    name:{fa:'آتروپین', en:'Atropine'},
+    dose:{fa:'۱ میلی‌گرم IV', en:'1 mg IV'} }
+];
+
+const CAUSES = [
+  { id:'h1', label:{fa:'هیپوکسی', en:'Hypoxia'} },
+  { id:'h2', label:{fa:'هیپوولمی', en:'Hypovolemia'} },
+  { id:'h3', label:{fa:'هیپو/هیپرکالمی', en:'Hypo/Hyperkalemia'} },
+  { id:'h4', label:{fa:'هیپوترمی', en:'Hypothermia'} },
+  { id:'t1', label:{fa:'ترومبوز کرونری', en:'Coronary thrombosis'} },
+  { id:'t2', label:{fa:'ترومبوآمبولی ریه', en:'Pulmonary embolism'} },
+  { id:'t3', label:{fa:'پنوموتوراکس فشاری', en:'Tension pneumothorax'} },
+  { id:'t4', label:{fa:'تامپوناد قلبی', en:'Cardiac tamponade'} }
+];
+
+const RHYTHMS = [
+  { id:'vf',   label:{fa:'فیبریلاسیون بطنی (VF)', en:'Ventricular Fibrillation (VF)'} },
+  { id:'pvt',  label:{fa:'تاکی‌کاردی بطنی بی‌نبض (pVT)', en:'Pulseless VT (pVT)'} },
+  { id:'asy',  label:{fa:'اسیستول', en:'Asystole'} },
+  { id:'pea',  label:{fa:'PEA (فعالیت الکتریکی بدون نبض)', en:'PEA (Pulseless Electrical Activity)'} },
+  { id:'rosc', label:{fa:'بازگشت گردش خون (ROSC)', en:'Return of Spontaneous Circulation (ROSC)'} }
+];
+
+const AIRWAYS = [
+  { id:'bvm',  label:{fa:'ماسک و کیسه (BVM)', en:'Bag-valve-mask (BVM)'} },
+  { id:'sga',  label:{fa:'راه هوایی سوپرگلوتيک (LMA/King)', en:'Supraglottic airway (LMA/King)'} },
+  { id:'ett',  label:{fa:'لوله‌گذاری داخل تراشه (ETT)', en:'Endotracheal tube (ETT)'} },
+  { id:'cric', label:{fa:'کریکوتیروتومی', en:'Cricothyrotomy'} }
+];
+
+const ACCESSES = [
+  { id:'iv',  label:{fa:'برقراری IV محیطی', en:'Peripheral IV'} },
+  { id:'io',  label:{fa:'برقراری IO', en:'Intraosseous (IO)'} },
+  { id:'cvc', label:{fa:'کاتتر ورید مرکزی', en:'Central venous catheter'} }
+];
+
+const OUTCOMES = [
+  { id:'expired',    emoji:'🕊️',
+    short:{fa:'فوت', en:'Expired'},
+    label:{fa:'فوت (Expired)', en:'Expired'} },
+  { id:'rosc_icu',   emoji:'🏥',
+    short:{fa:'ROSC · ICU', en:'ROSC · ICU'},
+    label:{fa:'بازگشت گردش خون — انتقال به ICU', en:'ROSC — transferred to ICU'} },
+  { id:'rosc_ccu',   emoji:'❤️',
+    short:{fa:'ROSC · CCU', en:'ROSC · CCU'},
+    label:{fa:'بازگشت گردش خون — انتقال به CCU', en:'ROSC — transferred to CCU'} },
+  { id:'rosc_cath',  emoji:'🩺',
+    short:{fa:'ROSC · کت لب', en:'ROSC · Cath Lab'},
+    label:{fa:'بازگشت گردش خون — انتقال به کت لب', en:'ROSC — transferred to Cath Lab'} },
+  { id:'rosc_ward',  emoji:'🛏️',
+    short:{fa:'ROSC · بخش', en:'ROSC · Ward'},
+    label:{fa:'بازگشت گردش خون — انتقال به بخش', en:'ROSC — transferred to ward'} },
+  { id:'rosc_obs',   emoji:'👁️',
+    short:{fa:'ROSC · مراقبت', en:'ROSC · Obs'},
+    label:{fa:'بازگشت گردش خون — تحت مراقبت', en:'ROSC — under observation'} },
+  { id:'other',      emoji:'➕',
+    short:{fa:'سایر', en:'Other'},
+    label:{fa:'سایر موارد', en:'Other'} }
+];
+
+const TYPE_META = {
+  start:  { color:'#0284c7', key:'evStart' },
+  end:    { color:'#16a34a', key:'evEnd' },
+  med:    { color:'#dc2626', key:'evMed' },
+  shock:  { color:'#d97706', key:'evShock' },
+  rhythm: { color:'#0284c7', key:'evRhythm' },
+  cycle:  { color:'#64748b', key:'evCycle' },
+  airway: { color:'#7c3aed', key:'evAirway' },
+  access: { color:'#0d9488', key:'evAccess' },
+  rosc:   { color:'#16a34a', key:'evRosc' },
+  note:   { color:'#475569', key:'evNote' },
+  resume: { color:'#16a34a', key:'evResume' }
+};
+
+/* ============================================================
+   EDUCATION CONTENT
+   ============================================================ */
+const LEARN_SECTIONS = [
+  {
+    id:'basics', icon:'❤️',
+    title:{fa:'CPR با کیفیت بالا', en:'High-Quality CPR'},
+    type:'list',
+    items:[
+      {fa:'فشردن قفسه سینه با سرعت ۱۰۰ تا ۱۲۰ بار در دقیقه', en:'Compress at 100–120 per minute'},
+      {fa:'عمق فشردن ۵ تا ۶ سانتی‌متر در بزرگسالان', en:'Compression depth 5–6 cm in adults'},
+      {fa:'بازگشت کامل قفسه سینه بین فشردن‌ها', en:'Allow complete chest recoil between compressions'},
+      {fa:'حداقل وقفه در فشردن‌ها (کمتر از ۱۰ ثانیه)', en:'Minimize interruptions (<10 seconds)'},
+      {fa:'نسبت فشردن به تهویه ۳۰:۲ (بدون راه هوایی پیشرفته)', en:'Compression:ventilation ratio 30:2 (without advanced airway)'},
+      {fa:'تعویض فشردن‌دهنده هر ۲ دقیقه', en:'Switch compressors every 2 minutes'},
+      {fa:'تهویه با حجم ۵۰۰ تا ۶۰۰ میلی‌لیتر و پرهیز از تهویه بیش از حد', en:'Tidal volume 500–600 mL, avoid hyperventilation'}
+    ]
+  },
+  {
+    id:'algorithm', icon:'🧭',
+    title:{fa:'الگوریتم BLS / ACLS', en:'BLS / ACLS Algorithm'},
+    type:'steps',
+    items:[
+      {fa:'ارزیابی پاسخ‌دهی، تنفس و نبض (حداکثر ۱۰ ثانیه)', en:'Check responsiveness, breathing, and pulse (max 10 sec)'},
+      {fa:'درخواست کمک، فعال‌سازی تیم احیا و شروع فشردن قفسه سینه', en:'Call for help, activate code team, start chest compressions'},
+      {fa:'اتصال دفیبریلاتور و بررسی ریتم', en:'Attach defibrillator and analyze rhythm'},
+      {fa:'ریتم شوک‌پذیر (VF/pVT): شوک ← CPR بلافاصله ۲ دقیقه ← بررسی مجدد', en:'Shockable (VF/pVT): shock → CPR 2 min → recheck'},
+      {fa:'ریتم غیرشوک‌پذیر (اسیستول/PEA): CPR مداوم + جستجوی علل', en:'Non-shockable (asystole/PEA): continuous CPR + search for causes'},
+      {fa:'اپی‌نفرین هر ۳ تا ۵ دقیقه؛ آمیودارون در شوک‌پذیر مقاوم', en:'Epinephrine every 3–5 min; amiodarone for refractory VF/pVT'},
+      {fa:'در صورت ROSC: شروع مراقبت پس از احیا و انتقال به ICU', en:'If ROSC: begin post-resuscitation care and transfer to ICU'}
+    ]
+  },
+  {
+    id:'airway', icon:'🫁',
+    title:{fa:'مدیریت راه هوایی', en:'Airway Management'},
+    type:'list',
+    items:[
+      {fa:'تهویه با ماسک و کیسه (BVM) و اکسیژن ۱۰۰٪', en:'Bag-valve-mask (BVM) ventilation with 100% O2'},
+      {fa:'راه هوایی سوپرگلوتيک (LMA/King) در صورت نیاز', en:'Supraglottic airway (LMA/King) if indicated'},
+      {fa:'لوله‌گذاری داخل تراشه (ETT) توسط فرد مجرب', en:'Endotracheal intubation (ETT) by skilled provider'},
+      {fa:'پس از راه هوایی پیشرفته: فشردن مداوم + ۱ تهویه هر ۶ ثانیه (۱۰ بار در دقیقه)', en:'After advanced airway: continuous compressions + 1 breath every 6 sec (10/min)'},
+      {fa:'تأیید لوله با کاپنوگرافی و اشتوسکوپ', en:'Confirm tube placement with capnography and auscultation'},
+      {fa:'پرهیز از هیپروانتیلاسیون', en:'Avoid hyperventilation'}
+    ]
+  },
+  {
+    id:'meds', icon:'💊',
+    title:{fa:'داروها و دوزها', en:'Medications & Doses'},
+    type:'table',
+    headers:{fa:['دارو','دوز و مسیر','تکرار / توضیح'], en:['Drug','Dose & Route','Repeat / Notes']},
+    rows:[
+      [{fa:'اپی‌نفرین', en:'Epinephrine'}, {fa:'۱ mg IV/IO', en:'1 mg IV/IO'}, {fa:'هر ۳ تا ۵ دقیقه', en:'Every 3–5 min'}],
+      [{fa:'آمیودارون', en:'Amiodarone'}, {fa:'۳۰۰ mg اول، ۱۵۰ mg دوم IV/IO', en:'300 mg first, 150 mg second IV/IO'}, {fa:'VF/pVT مقاوم به شوک', en:'Refractory VF/pVT'}],
+      [{fa:'لیدوکائین', en:'Lidocaine'}, {fa:'۱ تا ۱٫۵ mg/kg IV/IO', en:'1–1.5 mg/kg IV/IO'}, {fa:'جایگزین آمیودارون', en:'Alternative to amiodarone'}],
+      [{fa:'سولفات منیزیم', en:'Magnesium sulfate'}, {fa:'۱ تا ۲ گرم IV/IO', en:'1–2 g IV/IO'}, {fa:'تورساد دو پوانت', en:'Torsades de pointes'}],
+      [{fa:'بی‌کربنات سدیم', en:'Sodium bicarbonate'}, {fa:'۱ mEq/kg IV', en:'1 mEq/kg IV'}, {fa:'هیپرکالمی، اسیدوز شدید', en:'Hyperkalemia, severe acidosis'}],
+      [{fa:'گلوکونات کلسیم', en:'Calcium gluconate'}, {fa:'۱ گرم IV', en:'1 g IV'}, {fa:'هیپرکالمی، هیپوکلسمی', en:'Hyperkalemia, hypocalcemia'}],
+      [{fa:'دکستروز ۵۰٪', en:'Dextrose 50%'}, {fa:'۵۰ میلی‌لیتر IV', en:'50 mL IV'}, {fa:'هیپوگلیسمی', en:'Hypoglycemia'}],
+      [{fa:'آتروپین', en:'Atropine'}, {fa:'۱ mg IV', en:'1 mg IV'}, {fa:'برادی‌کاردی علامت‌دار (نه در ایست)', en:'Symptomatic bradycardia (not in arrest)'}]
+    ],
+    note:{fa:'وازوپرسین ۴۰ واحد می‌تواند جایگزین دوز اول یا دوم اپی‌نفرین باشد.', en:'Vasopressin 40 units may replace the first or second epinephrine dose.'}
+  },
+  {
+    id:'shock', icon:'⚡',
+    title:{fa:'شوک و دفیبریلاسیون', en:'Shock & Defibrillation'},
+    type:'list',
+    items:[
+      {fa:'دستگاه دوفازی (Biphasic): ۱۲۰ تا ۲۰۰ ژول بر اساس توصیه سازنده', en:'Biphasic: 120–200 J per manufacturer recommendation'},
+      {fa:'دستگاه تک‌فازی (Monophasic): ۳۶۰ ژول', en:'Monophasic: 360 J'},
+      {fa:'بلافاصله پس از شوک، CPR را از سر بگیرید (وقفه کمتر از ۱۰ ثانیه)', en:'Resume CPR immediately after shock (<10 sec interruption)'},
+      {fa:'بررسی ریتم هر ۲ دقیقه', en:'Recheck rhythm every 2 minutes'},
+      {fa:'در VF/pVT مقاوم: شوک ← CPR ۲ دقیقه ← شوک ← دارو ← شوک', en:'Refractory VF/pVT: shock → CPR 2 min → shock → drug → shock'}
+    ]
+  },
+  {
+    id:'causes', icon:'🔍',
+    title:{fa:'علل قابل برگشت (۴H / ۴T)', en:'Reversible Causes (4H / 4T)'},
+    type:'list',
+    items:[
+      {fa:'هیپوکسی — اطمینان از راه هوایی و اکسیژن‌رسانی', en:'Hypoxia — ensure airway and oxygenation'},
+      {fa:'هیپوولمی — مایع درمانی / ترانسفوزیون', en:'Hypovolemia — fluids / blood products'},
+      {fa:'هیپو/هیپرکالمی — کلسیم، بی‌کربنات، انسولین-گلوکز', en:'Hypo/Hyperkalemia — calcium, bicarbonate, insulin-glucose'},
+      {fa:'هیپوترمی — گرم‌کردن فعال', en:'Hypothermia — active rewarming'},
+      {fa:'پنوموتوراکس فشاری — سوزن‌گذاری decompression', en:'Tension pneumothorax — needle decompression'},
+      {fa:'تامپوناد قلبی — پریکاردیوسنتز', en:'Cardiac tamponade — pericardiocentesis'},
+      {fa:'سموم — آنتی‌دوت، دیالیز', en:'Toxins — antidotes, dialysis'},
+      {fa:'ترومبوز کرونری/ریوی — PCI یا ترومبولیتیک', en:'Coronary/pulmonary thrombosis — PCI or thrombolysis'}
+    ]
+  },
+  {
+    id:'post', icon:'🏥',
+    title:{fa:'مراقبت پس از ROSC', en:'Post-ROSC Care'},
+    type:'list',
+    items:[
+      {fa:'هدف‌گذاری SpO2 بین ۹۴ تا ۹۸ درصد', en:'Target SpO2 94–98%'},
+      {fa:'هدف‌گذاری PaCO2 بین ۳۵ تا ۴۵ میلی‌متر جیوه', en:'Target PaCO2 35–45 mmHg'},
+      {fa:'حفظ فشار خون با MAP بالای ۶۵ میلی‌متر جیوه', en:'Maintain MAP >65 mmHg'},
+      {fa:'مدیریت دمای هدف (TTM) بین ۳۲ تا ۳۶ درجه', en:'Targeted temperature management (32–36 °C)'},
+      {fa:'نوار قلب ۱۲ لید و درمان ایسکمی', en:'12-lead ECG and treat ischemia'},
+      {fa:'بررسی و درمان علت زمینه‌ای', en:'Identify and treat underlying cause'},
+      {fa:'انتقال به ICU و مانیتورینگ مداوم', en:'Transfer to ICU with continuous monitoring'}
+    ]
+  },
+  {
+    id:'pediatric', icon:'👶',
+    title:{fa:'CPR در اطفال', en:'Pediatric CPR'},
+    type:'list',
+    items:[
+      {fa:'نسبت ۳۰:۲ (تک‌نفره) یا ۱۵:۲ (دو نفره)', en:'30:2 (single rescuer) or 15:2 (two rescuers)'},
+      {fa:'عمق فشردن: یک‌سوم قطر قدامی-خلفی قفسه سینه', en:'Compression depth: 1/3 AP diameter of chest'},
+      {fa:'اپی‌نفرین ۰٫۰۱ mg/kg (۰٫۱ mL/kg از محلول ۱:۱۰,۰۰۰)', en:'Epinephrine 0.01 mg/kg (0.1 mL/kg of 1:10,000)'},
+      {fa:'آمیودارون ۵ mg/kg (حداکثر ۳۰۰ mg)', en:'Amiodarone 5 mg/kg (max 300 mg)'},
+      {fa:'دفیبریلاسیون: ۲ ژول بر کیلوگرم در شوک اول، سپس ۴ ژول بر کیلوگرم', en:'Defibrillation: 2 J/kg first shock, then 4 J/kg'}
+    ]
+  },
+  {
+    id:'special', icon:'⚠️',
+    title:{fa:'موارد خاص', en:'Special Situations'},
+    type:'list',
+    items:[
+      {fa:'بارداری: جابجایی رحم به چپ + آماده‌سازی سزارین پری‌مورتم در ۴ تا ۵ دقیقه', en:'Pregnancy: left uterine displacement + prepare perimortem C-section within 4–5 min'},
+      {fa:'غرق‌شدگی: شروع با تهویه، سپس CPR استاندارد', en:'Drowning: start with ventilation, then standard CPR'},
+      {fa:'هیپوترمی: تا گرم شدن کامل ادامه دهید', en:'Hypothermia: continue until rewarmed'},
+      {fa:'تروما: کنترل خونریزی و درمان علل قابل برگشت', en:'Trauma: control bleeding and treat reversible causes'},
+      {fa:'مسمومیت: آنتی‌دوت اختصاصی، دیالیز در موارد خاص', en:'Poisoning: specific antidote, dialysis if indicated'}
+    ]
+  },
+  {
+    id:'team', icon:'👥',
+    title:{fa:'پویایی تیم', en:'Team Dynamics'},
+    type:'list',
+    items:[
+      {fa:'تعیین رهبر تیم مشخص', en:'Assign a clear team leader'},
+      {fa:'ارتباط حلقه بسته (Closed-loop communication)', en:'Closed-loop communication'},
+      {fa:'تقسیم وظایف: فشردن، راه هوایی، دارو، ثبت', en:'Role assignment: compressions, airway, drugs, recording'},
+      {fa:'ثبت دقیق زمان‌ها و رویدادها', en:'Accurate time and event recording'},
+      {fa:'بازبینی پس از احیا (Debriefing)', en:'Post-event debriefing'}
+    ]
+  }
+];
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+const ICONS = {
+  zap:      '<svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>',
+  syringe:  '<svg viewBox="0 0 24 24"><path d="m18 2 4 4M17 7l-1.5-1.5M13 3l8 8M15 5l-9 9v4h4l9-9M8.5 14.5 5 18M3 21l3-3"/></svg>',
+  pill:     '<svg viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M12 8.5v7"/></svg>',
+  activity: '<svg viewBox="0 0 24 24"><path d="M3 12h3.5l2.5-7 4.5 14 2.5-7H21"/></svg>',
+  wind:     '<svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h9a2.5 2.5 0 1 1-2.5 2.5"/></svg>',
+  drop:     '<svg viewBox="0 0 24 24"><path d="M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12Z"/></svg>'
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const LS_KEY  = 'cpr_manager_v4';
+const LS_LANG = 'cpr_lang_v1';
+const LS_SND  = 'cpr_sound_v1';
+
+let state = null;
+let activeTab = 'dash';
+let modalLocked = false;
+let openLearnSections = { basics: true };
+
+let audioCtx = null;
+let soundEnabled = true;
+const alertTimes = {};
+const ALERT_INTERVAL = 30000;
+
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+function loadState() {
+  try { const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; }
+  catch (e) { return null; }
+}
+function pushLog(entry) {
+  entry.id = entry.id || uid();
+  entry.t = entry.t || Date.now();
+  state.log.push(entry);
+  save();
+  return entry;
+}
+
+/* ============================================================
+   AUDIO
+   ============================================================ */
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { audioCtx = null; }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+function tone(freq, start, dur, vol) {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = 'sine';
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g).connect(audioCtx.destination);
+  o.start(start);
+  o.stop(start + dur + 0.02);
+}
+function beep() {
+  if (!soundEnabled) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    tone(880, now, 0.16, 0.18);
+    tone(1174.7, now + 0.19, 0.2, 0.18);
+  } catch (e) {}
+}
+
+/* ============================================================
+   TOAST & MODAL
+   ============================================================ */
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 300);
+  }, 2200);
+}
+
+function openModal(title, bodyHTML, onMount, locked) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = bodyHTML;
+  $('#modal').classList.remove('hidden');
+  modalLocked = !!locked;
+  if (onMount) onMount($('#modalBody'));
+}
+function closeModal() {
+  if (modalLocked) return;
+  $('#modal').classList.add('hidden');
+}
+function confirmModal(title, text, onYes) {
+  openModal(title, `
+    <p class="modal-sub">${text}</p>
+    <div class="row">
+      <button class="btn btn-primary" id="mYes" style="flex:1">${t('yesContinue')}</button>
+      <button class="btn btn-ghost" id="mNo" style="flex:1">${t('cancel')}</button>
+    </div>
+  `, body => {
+    body.querySelector('#mYes').onclick = () => { closeModal(); onYes(); };
+    body.querySelector('#mNo').onclick  = () => closeModal();
+  });
+}
+function requireState() {
+  toast(t('toastStartFirst'));
+  return false;
+}
+
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function setLang(code) {
+  const info = LANGS.find(l => l.code === code) || LANGS[0];
+  lang = info.code;
+  document.documentElement.lang = info.code;
+  document.documentElement.dir = info.dir;
+  document.documentElement.setAttribute('data-lang', info.code);
+  const lbl = $('#langLabel');
+  if (lbl) lbl.textContent = info.short;
+  try { localStorage.setItem(LS_LANG, info.code); } catch (e) {}
+  applyI18nStatic();
+  if (state !== undefined) renderAll();
+}
+
+function applyI18nStatic() {
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+}
+
+function langModal() {
+  closeModal();
+  openModal(t('langModalTitle'), `
+    <p class="modal-sub">${t('langChoose')}</p>
+    <div class="lang-options">
+      ${LANGS.map(l => `
+        <button class="lang-option ${l.code === lang ? 'active' : ''}" data-lang="${l.code}">
+          <span class="lang-flag">${l.short}</span>
+          <span class="lang-name">${l.name}</span>
+          ${l.code === lang ? '<span class="lang-check">✓</span>' : ''}
+        </button>
+      `).join('')}
+    </div>
+  `, body => {
+    body.querySelectorAll('.lang-option').forEach(b => {
+      b.onclick = () => {
+        const code = b.dataset.lang;
+        modalLocked = false;
+        closeModal();
+        if (code !== lang) {
+          setLang(code);
+          toast(t('toastLangChanged'));
+        }
+      };
+    });
+  });
+}
+
+/* ============================================================
+   SOUND TOGGLE
+   ============================================================ */
+function updateSoundIcon() {
+  const on  = $('#soundIconOn');
+  const off = $('#soundIconOff');
+  const btn = $('#soundBtn');
+  if (!on || !off || !btn) return;
+  on.classList.toggle('hidden', !soundEnabled);
+  off.classList.toggle('hidden', soundEnabled);
+  btn.classList.toggle('muted', !soundEnabled);
+}
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem(LS_SND, soundEnabled ? '1' : '0'); } catch (e) {}
+  updateSoundIcon();
+  toast(soundEnabled ? t('toastSoundOn') : t('toastSoundOff'));
+  if (soundEnabled) { ensureAudio(); beep(); }
+}
+
+/* ============================================================
+   CASE LIFECYCLE
+   ============================================================ */
+function startCase(arrestAt) {
+  state = {
+    arrestAt,
+    endedAt: null,
+    outcome: null,
+    cycleStart: arrestAt,
+    cycles: 1,
+    rosc: false,
+    log: [],
+    causes: {}
+  };
+  Object.keys(alertTimes).forEach(k => delete alertTimes[k]);
+  pushLog({ type: 'start', t: arrestAt });
+  save();
+  renderAll();
+  switchTab('dash');
+  toast(t('toastStarted'));
+}
+
+function startModal() {
+  closeModal();
+  openModal(t('startModalTitle'), `
+    <div class="field">
+      <label for="minAgo">${t('startMinutesLabel')}</label>
+      <input type="number" id="minAgo" value="0" min="0" max="180" inputmode="numeric">
+    </div>
+    <div class="hint" id="startPreview" style="margin-bottom:16px"></div>
+    <button class="btn btn-primary btn-block" id="startBtn">${t('startBtn')}</button>
+  `, body => {
+    const inp = body.querySelector('#minAgo');
+    const prev = body.querySelector('#startPreview');
+    const upd = () => {
+      const m = Math.max(0, Math.min(180, +inp.value || 0));
+      prev.textContent = t('startPreview', { time: clockOf(Date.now() - m * 60000) });
+    };
+    inp.addEventListener('input', upd);
+    upd();
+    body.querySelector('#startBtn').addEventListener('click', () => {
+      const m = Math.max(0, Math.min(180, +inp.value || 0));
+      modalLocked = false;
+      startCase(Date.now() - m * 60000);
+      closeModal();
+    });
+  }, true);
+}
+
+function endCaseModal() {
+  if (!state) return requireState();
+  if (state.endedAt) { resumeCase(); return; }
+  const opts = OUTCOMES.map(o => `
+    <button class="chip full" data-outcome="${o.id}">
+      <span class="chip-emoji">${o.emoji}</span>
+      <span>${L(o.label)}</span>
+    </button>
+  `).join('');
+  openModal(t('endModalTitle'), `
+    <p class="modal-sub">${t('outcomeChoose')}</p>
+    <div class="chips">${opts}</div>
+    <button class="btn btn-ghost btn-block" id="cancelEnd" style="margin-top:10px">${t('cancel')}</button>
+  `, body => {
+    body.querySelectorAll('[data-outcome]').forEach(b => {
+      b.onclick = () => {
+        closeModal();
+        const id = b.dataset.outcome;
+        state.endedAt = Date.now();
+        state.outcome = id;
+        pushLog({ type: 'end', outcome: id });
+        save(); renderAll();
+        toast(t('toastEnded'));
+      };
+    });
+    body.querySelector('#cancelEnd').onclick = () => closeModal();
+  });
+}
+
+function resumeCase() {
+  if (!state) return requireState();
+  state.endedAt = null;
+  state.outcome = null;
+  pushLog({ type: 'resume' });
+  save(); renderAll();
+  toast(t('toastResumed'));
+}
+
+function newCprModal() {
+  if (!state) { startModal(); return; }
+  confirmModal(t('newCprTitle'), t('newCprText'), () => {
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = null;
+    Object.keys(alertTimes).forEach(k => delete alertTimes[k]);
+    renderAll();
+    startModal();
+  });
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function addMed(drugId, nameOverride, doseOverride) {
+  if (!state) return requireState();
+  const d = DRUGS.find(x => x.id === drugId);
+  const name = nameOverride || (d ? L(d.name) : '');
+  pushLog({
+    type: 'med',
+    drugId,
+    name,
+    dose: doseOverride || (d ? L(d.dose) : '')
+  });
+  delete alertTimes[drugId];
+  renderAll();
+  toast(t('toastLogged', { name }));
+}
+
+function undoLastMed(drugId) {
+  if (!state) return;
+  for (let i = state.log.length - 1; i >= 0; i--) {
+    if (state.log[i].type === 'med' && state.log[i].drugId === drugId) {
+      state.log.splice(i, 1);
+      delete alertTimes[drugId];
+      save(); renderAll();
+      toast(t('toastUndoMed'));
+      return;
+    }
+  }
+}
+
+function addShock(energy) {
+  if (!state) return requireState();
+  pushLog({ type: 'shock', energy });
+  newCycle(true);
+  renderAll();
+  toast(t('toastShock', { n: num(energy) }));
+}
+
+function newCycle(silent) {
+  if (!state) return;
+  state.cycles += 1;
+  state.cycleStart = Date.now();
+  pushLog({ type: 'cycle', n: state.cycles });
+  save();
+  if (!silent) {
+    renderAll();
+    toast(t('toastCycle', { n: num(state.cycles) }));
+  }
+}
+
+function addRhythm(rhythmId) {
+  if (!state) return requireState();
+  pushLog({ type: 'rhythm', rhythmId });
+  if (rhythmId === 'rosc') {
+    state.rosc = true;
+    pushLog({ type: 'rosc' });
+    save(); renderAll();
+    toast(t('toastRosc'));
+    return;
+  }
+  newCycle(true);
+  renderAll();
+  const r = RHYTHMS.find(x => x.id === rhythmId);
+  toast(t('toastRhythm', { name: r ? L(r.label) : rhythmId }));
+}
+
+function addNote(text) {
+  if (!state) return requireState();
+  if (!text.trim()) return;
+  pushLog({ type: 'note', text: text.trim() });
+  renderAll();
+  toast(t('toastNote'));
+}
+
+function deleteLog(id) {
+  if (!state) return;
+  const i = state.log.findIndex(e => e.id === id);
+  if (i === -1) return;
+  if (state.log[i].type === 'start') { toast(t('toastCantDeleteStart')); return; }
+  state.log.splice(i, 1);
+  save(); renderAll();
+  toast(t('toastDeleted'));
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function shockModal() {
+  if (!state) return requireState();
+  const n = state.log.filter(e => e.type === 'shock').length;
+  openModal(t('shockModalTitle'), `
+    <p class="modal-sub">${t('shockEnergyLabel')}</p>
+    <div class="chips">
+      <button class="chip" data-e="150" style="justify-content:center">${t('joules', { n: num(150) })}</button>
+      <button class="chip" data-e="200" style="justify-content:center">${t('joules', { n: num(200) })}</button>
+      <button class="chip" data-e="360" style="justify-content:center">${t('joules', { n: num(360) })}</button>
+    </div>
+    <p class="hint" style="margin-top:14px">${t('shocksRecorded', { n: num(n) })}</p>
+  `, body => {
+    body.querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => { closeModal(); addShock(+b.dataset.e); };
+    });
+  });
+}
+
+function rhythmModal() {
+  if (!state) return requireState();
+  openModal(t('rhythmModalTitle'), `
+    <p class="modal-sub">${t('rhythmChoose')}</p>
+    <div class="chips">
+      ${RHYTHMS.map(r => `<button class="chip full" data-r="${r.id}">${L(r.label)}</button>`).join('')}
+    </div>
+  `, body => {
+    body.querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => { closeModal(); addRhythm(b.dataset.r); };
+    });
+  });
+}
+
+function airwayModal() {
+  if (!state) return requireState();
+  openModal(t('airwayModalTitle'), `
+    <div class="chips">
+      ${AIRWAYS.map(a => `<button class="chip full" data-a="${a.id}">${L(a.label)}</button>`).join('')}
+    </div>
+  `, body => {
+    body.querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => {
+        closeModal();
+        pushLog({ type: 'airway', airwayId: b.dataset.a });
+        renderAll();
+        toast(t('toastLogged', { name: L(AIRWAYS.find(a => a.id === b.dataset.a).label) }));
+      };
+    });
+  });
+}
+
+function accessModal() {
+  if (!state) return requireState();
+  openModal(t('accessModalTitle'), `
+    <div class="chips">
+      ${ACCESSES.map(a => `<button class="chip full" data-a="${a.id}">${L(a.label)}</button>`).join('')}
+    </div>
+  `, body => {
+    body.querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => {
+        closeModal();
+        pushLog({ type: 'access', accessId: b.dataset.a });
+        renderAll();
+        toast(t('toastLogged', { name: L(ACCESSES.find(a => a.id === b.dataset.a).label) }));
+      };
+    });
+  });
+}
+
+/* ============================================================
+   RENDER — HEADER
+   ============================================================ */
+function renderHeader(now) {
+  if (!state) {
+    $('#elapsed').textContent = num('00:00:00');
+    $('#elapsed').classList.remove('frozen');
+    $('#arrestClock').textContent = '--:--';
+    $('#cycleNo').textContent = num('0');
+    const pill = $('#statusPill');
+    pill.textContent = t('statusNone');
+    pill.className = 'status-pill none';
+    return;
+  }
+  now = now || Date.now();
+  const end = state.endedAt || now;
+  const el = $('#elapsed');
+  el.textContent = hms(end - state.arrestAt);
+  el.classList.toggle('frozen', !!state.endedAt);
+  $('#arrestClock').textContent = clockOf(state.arrestAt);
+  $('#cycleNo').textContent = num(state.cycles);
+
+  const pill = $('#statusPill');
+  if (state.endedAt) {
+    const o = OUTCOMES.find(x => x.id === state.outcome);
+    pill.textContent = o ? L(o.short) : t('statusEnded');
+    pill.className = 'status-pill ' + (state.outcome === 'expired' ? 'ended-expired' : 'ended');
+  } else if (state.rosc) {
+    pill.textContent = t('statusRosc');
+    pill.className = 'status-pill rosc';
+  } else {
+    pill.textContent = t('statusActive');
+    pill.className = 'status-pill';
+  }
+}
+
+/* ============================================================
+   RENDER — CYCLE RING
+   ============================================================ */
+const RING_R = 44;
+const RING_C = 2 * Math.PI * RING_R;
+
+function renderCycle(now) {
+  if (!state) return;
+  now = now || Date.now();
+  const TOTAL = 120000;
+  const elapsed = state.endedAt ? (state.endedAt - state.cycleStart) : (now - state.cycleStart);
+  const left = TOTAL - elapsed;
+  const remainFrac = Math.max(0, Math.min(1, left / TOTAL));
+  const offset = RING_C * (1 - remainFrac);
+
+  const ring = $('#ringFg');
+  ring.style.strokeDasharray = RING_C.toFixed(1);
+  ring.style.strokeDashoffset = offset.toFixed(1);
+
+  const card = $('#cycleCard');
+  card.classList.remove('warn', 'late');
+  if (left <= 0) card.classList.add('late');
+  else if (left <= 30000) card.classList.add('warn');
+
+  $('#cycleLeft').textContent = left >= 0 ? mmss(left) : '+' + mmss(-left);
+
+  const hint = $('#cycleHint');
+  if (state.endedAt) hint.textContent = t('cycleHintEnded');
+  else if (left > 0) hint.textContent = t('cycleHintRemaining', { time: mmss(left) });
+  else hint.textContent = t('cycleHintOverdue', { time: mmss(-left) });
+}
+
+/* ============================================================
+   RENDER — QUICK GRID
+   ============================================================ */
+function isDrugDue(drugId, now) {
+  if (!state) return false;
+  const d = DRUGS.find(x => x.id === drugId);
+  if (!d || !d.interval) return false;
+  const evs = state.log.filter(e => e.type === 'med' && e.drugId === drugId);
+  if (!evs.length) return false;
+  const last = evs[evs.length - 1];
+  return now >= last.t + d.interval[0] * 60000;
+}
+
+function renderQuick() {
+  const grid = $('#quickGrid');
+  if (!state) { grid.innerHTML = ''; return; }
+
+  const epiN   = state.log.filter(e => e.type === 'med' && e.drugId === 'epi').length;
+  const amioN  = state.log.filter(e => e.type === 'med' && e.drugId === 'amio').length;
+  const shockN = state.log.filter(e => e.type === 'shock').length;
+
+  const items = [
+    { q:'shock',  color:'#d97706', icon:ICONS.zap,      title:t('quickShock'),  sub:t('subShock', {n:num(shockN)}) },
+    { q:'epi',    color:'#dc2626', icon:ICONS.syringe,  title:t('quickEpi'),    sub:t('subEpi',   {n:num(epiN)}) },
+    { q:'amio',   color:'#7c3aed', icon:ICONS.pill,     title:t('quickAmio'),   sub:t('subAmio',  {n:num(amioN)}) },
+    { q:'rhythm', color:'#0284c7', icon:ICONS.activity, title:t('quickRhythm'), sub:t('subRhythm') },
+    { q:'airway', color:'#7c3aed', icon:ICONS.wind,     title:t('quickAirway'), sub:t('subAirway') },
+    { q:'access', color:'#0d9488', icon:ICONS.drop,     title:t('quickAccess'), sub:t('subAccess') }
+  ];
+
+  grid.innerHTML = items.map(it => `
+    <button class="quick-btn" data-q="${it.q}"
+      style="--c:${it.color};--c-soft:${hexToRgba(it.color, .12)};--c-line:${hexToRgba(it.color, .3)}">
+      <span class="quick-ico">${it.icon}</span>
+      <span class="quick-body">
+        <span class="quick-title">${it.title}</span>
+        <span class="quick-sub">${it.sub}</span>
+      </span>
+    </button>
+  `).join('');
+
+  updateQuickDue(Date.now());
+}
+
+function updateQuickDue(now) {
+  const btn = document.querySelector('.quick-btn[data-q="epi"]');
+  if (!btn) return;
+  btn.classList.toggle('q-due', isDrugDue('epi', now));
+}
+
+/* ============================================================
+   RENDER — MEDICATIONS
+   ============================================================ */
+function medStatus(d, now) {
+  const evs = state.log.filter(e => e.type === 'med' && e.drugId === d.id);
+  const n = evs.length;
+  const last = n ? evs[n - 1] : null;
+  let info = t('notLoggedYet');
+  let cls = '';
+
+  if (last) {
+    if (d.interval) {
+      const [mn, mx] = d.interval;
+      const readyAt = last.t + mn * 60000;
+      const lateAt  = last.t + mx * 60000;
+      if (now >= lateAt)      { info = t('nextDoseOverdue', { time: mmss(now - lateAt) });  cls = 'late'; }
+      else if (now >= readyAt){ info = t('nextDoseNow',     { time: mmss(lateAt - now) });  cls = 'due'; }
+      else                    { info = t('nextDoseIn',      { time: mmss(readyAt - now) }); cls = 'wait'; }
+    } else {
+      info = t('lastDoseAgo', { time: mmss(now - last.t), clock: clockOf(last.t) });
+      cls = 'wait';
+    }
+  }
+  return { n, info, cls };
+}
+
+function medCard(d, now) {
+  const { n, info, cls } = medStatus(d, now);
+  const style = `--c:${d.color};--c-soft:${hexToRgba(d.color, .11)};--c-line:${hexToRgba(d.color, .3)}`;
+  return `<div class="card med-card ${cls}" data-drug="${d.id}" style="${style}">
+    <div class="med-head">
+      <div class="med-main">
+        <div class="med-name">${L(d.name)}</div>
+        <div class="med-dose">${L(d.dose)}</div>
+      </div>
+      <div class="med-badge">${t('doseCount', { n: num(n) })}</div>
+    </div>
+    <div class="med-info">${info}</div>
+    <div class="med-actions">
+      <button class="btn btn-med" data-act="add" data-drug="${d.id}">${t('addDose')}</button>
+      ${n ? `<button class="btn btn-icon" data-act="undo" data-drug="${d.id}" aria-label="undo">↺</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderMeds(now) {
+  const box = $('#medList');
+  if (!state) { box.innerHTML = ''; return; }
+  now = now || Date.now();
+  box.innerHTML = DRUGS.map(d => medCard(d, now)).join('');
+}
+
+function refreshMeds(now) {
+  if (!state) return;
+  now = now || Date.now();
+  DRUGS.forEach(d => {
+    const card = document.querySelector(`.med-card[data-drug="${d.id}"]`);
+    if (!card) return;
+    const { info, cls } = medStatus(d, now);
+    card.classList.remove('wait', 'due', 'late');
+    if (cls) card.classList.add(cls);
+    const infoEl = card.querySelector('.med-info');
+    if (infoEl) infoEl.textContent = info;
+  });
+}
+
+/* ============================================================
+   RENDER — TIMELINE
+   ============================================================ */
+function entryInfo(e) {
+  const meta = TYPE_META[e.type] || { color:'#64748b', key:'' };
+  let title = meta.key ? t(meta.key) : '';
+  let detail = '';
+
+  switch (e.type) {
+    case 'med': {
+      const d = DRUGS.find(x => x.id === e.drugId);
+      title = t('evMed', { name: d ? L(d.name) : (e.name || '') });
+      detail = d ? L(d.dose) : (e.dose || '');
+      break;
+    }
+    case 'shock':
+      title = t('evShock');
+      detail = t('joules', { n: num(e.energy) });
+      break;
+    case 'rhythm': {
+      const r = RHYTHMS.find(x => x.id === e.rhythmId);
+      title = t('evRhythm');
+      detail = r ? L(r.label) : '';
+      break;
+    }
+    case 'cycle':
+      title = t('evCycle', { n: num(e.n) });
+      detail = t('evCycleDetail');
+      break;
+    case 'airway': {
+      const a = AIRWAYS.find(x => x.id === e.airwayId);
+      title = t('evAirway');
+      detail = a ? L(a.label) : '';
+      break;
+    }
+    case 'access': {
+      const a = ACCESSES.find(x => x.id === e.accessId);
+      title = t('evAccess');
+      detail = a ? L(a.label) : '';
+      break;
+    }
+    case 'note':
+      title = t('evNote');
+      detail = e.text || '';
+      break;
+    case 'rosc':
+      title = t('evRosc');
+      detail = t('evRoscDetail');
+      break;
+    case 'start':
+      title = t('evStart');
+      detail = t('evStartDetail');
+      break;
+    case 'resume':
+      title = t('evResume');
+      break;
+    case 'end': {
+      const o = OUTCOMES.find(x => x.id === e.outcome);
+      title = t('evEnd');
+      detail = o ? L(o.label) : '';
+      break;
+    }
+  }
+  return { color: meta.color, title, detail };
+}
+
+function tlItem(e, withDelete) {
+  const i = entryInfo(e);
+  const off = e.t - state.arrestAt;
+  return `<div class="tl-item">
+    <span class="tl-dot" style="--dc:${i.color}"></span>
+    <div class="tl-body">
+      <div class="tl-title">${i.title}</div>
+      ${i.detail ? `<div class="tl-detail">${i.detail}</div>` : ''}
+    </div>
+    <div class="tl-time">${clockOf(e.t)}<span dir="ltr">+${mmss(off)}</span></div>
+    ${withDelete ? `<button class="tl-del" data-del="${e.id}" aria-label="delete">×</button>` : ''}
+  </div>`;
+}
+
+function renderTimeline() {
+  const box = $('#timeline');
+  if (!state) { box.innerHTML = `<div class="empty">${t('emptyEvents')}</div>`; return; }
+  const items = state.log.slice().sort((a, b) => b.t - a.t);
+  box.innerHTML = items.length
+    ? items.map(e => tlItem(e, true)).join('')
+    : `<div class="empty">${t('emptyEvents')}</div>`;
+}
+
+function renderLastEvents() {
+  const box = $('#lastEvents');
+  if (!state) { box.innerHTML = `<div class="empty">${t('emptyEvents')}</div>`; return; }
+  const items = state.log.slice().sort((a, b) => b.t - a.t).slice(0, 5);
+  box.innerHTML = items.length
+    ? items.map(e => tlItem(e, false)).join('')
+    : `<div class="empty">${t('emptyEvents')}</div>`;
+}
+
+/* ============================================================
+   RENDER — CAUSES
+   ============================================================ */
+function renderCauses() {
+  const box = $('#causes');
+  if (!state) { box.innerHTML = ''; return; }
+  box.innerHTML = CAUSES.map(c => {
+    const on = !!state.causes[c.id];
+    return `<button class="cause ${on ? 'on' : ''}" data-cause="${c.id}">
+      <span class="box">${on ? '✓' : ''}</span><span>${L(c.label)}</span>
+    </button>`;
+  }).join('');
+}
+
+/* ============================================================
+   RENDER — LEARN / EDUCATION
+   ============================================================ */
+function renderLearnBody(sec) {
+  if (sec.type === 'list') {
+    return `<ul class="learn-list">${sec.items.map(it => `<li>${L(it)}</li>`).join('')}</ul>`;
+  }
+  if (sec.type === 'steps') {
+    return `<ol class="learn-steps">${sec.items.map(it => `<li>${L(it)}</li>`).join('')}</ol>`;
+  }
+  if (sec.type === 'table') {
+    const headers = sec.headers[lang] || sec.headers.fa;
+    const head = `<tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+    const body = sec.rows.map(row => `<tr>${row.map(cell => `<td>${L(cell)}</td>`).join('')}</tr>`).join('');
+    const note = sec.note
+      ? `<div class="learn-note"><b>ℹ️</b> ${L(sec.note)}</div>`
+      : '';
+    return `<table class="learn-table"><thead>${head}</thead><tbody>${body}</tbody></table>${note}`;
+  }
+  return '';
+}
+
+function renderLearn() {
+  const box = $('#learnContent');
+  if (!box) return;
+  box.innerHTML = LEARN_SECTIONS.map(sec => {
+    const open = !!openLearnSections[sec.id];
+    return `<details class="learn-section" data-sec="${sec.id}" ${open ? 'open' : ''}>
+      <summary class="learn-summary">
+        <span class="learn-icon">${sec.icon}</span>
+        <span class="learn-title">${L(sec.title)}</span>
+        <span class="learn-chevron"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="learn-body">${renderLearnBody(sec)}</div>
+    </details>`;
+  }).join('');
+
+  // Track which sections are open across re-renders
+  box.querySelectorAll('.learn-section').forEach(d => {
+    d.addEventListener('toggle', () => {
+      const id = d.dataset.sec;
+      if (d.open) openLearnSections[id] = true;
+      else delete openLearnSections[id];
+    });
+  });
+}
+
+/* ============================================================
+   RENDER — REPORT
+   ============================================================ */
+function buildReport() {
+  if (!state) return '—';
+  const now = state.endedAt || Date.now();
+  const dur = now - state.arrestAt;
+  const sep = lang === 'fa' ? '، ' : ', ';
+  const lines = [];
+
+  lines.push(t('reportTitle'));
+  lines.push('─────────────────────────────');
+  lines.push(t('reportArrestTime') + ': ' + clockOf(state.arrestAt));
+  if (state.endedAt) lines.push(t('reportEndTime') + ': ' + clockOf(state.endedAt));
+  lines.push(t('reportDuration') + ': ' + hms(dur));
+  lines.push(t('reportCycles') + ': ' + num(state.cycles));
+
+  if (state.rosc) lines.push(t('reportStatus') + ': ' + t('statusRosc'));
+  if (state.endedAt && state.outcome) {
+    const o = OUTCOMES.find(x => x.id === state.outcome);
+    if (o) lines.push(t('reportOutcome') + ': ' + L(o.label));
+  }
+
+  const shocks = state.log.filter(e => e.type === 'shock');
+  lines.push('');
+  lines.push(t('reportShocks') + ': ' +
+    (shocks.length ? t('reportShocksCount', { n: num(shocks.length) }) : t('reportShocksNone')));
+  shocks.forEach((s, i) => {
+    lines.push('  ' + num(i + 1) + '. ' + clockOf(s.t) + ' — ' + t('joules', { n: num(s.energy) }));
+  });
+
+  lines.push('');
+  lines.push(t('reportMeds') + ':');
+  let anyMed = false;
+  DRUGS.forEach(d => {
+    const evs = state.log.filter(e => e.type === 'med' && e.drugId === d.id);
+    if (!evs.length) return;
+    anyMed = true;
+    lines.push('  • ' + L(d.name) + ' — ' + t('doseCount', { n: num(evs.length) }) +
+               ' (' + evs.map(e => clockOf(e.t)).join(sep) + ')');
+  });
+  state.log
+    .filter(e => e.type === 'med' && !DRUGS.some(d => d.id === e.drugId))
+    .forEach(e => {
+      anyMed = true;
+      lines.push('  • ' + (e.name || '') + ' — ' + (e.dose || '') + ' (' + clockOf(e.t) + ')');
+    });
+  if (!anyMed) lines.push('  ' + t('reportMedsNone'));
+
+  const checked = CAUSES.filter(c => state.causes[c.id]);
+  if (checked.length) {
+    lines.push('');
+    lines.push(t('reportCausesChecked') + ': ' + checked.map(c => L(c.label)).join(sep));
+  }
+
+  const aw = state.log.filter(e => e.type === 'airway');
+  const ac = state.log.filter(e => e.type === 'access');
+  if (aw.length || ac.length) {
+    lines.push('');
+    if (aw.length) {
+      lines.push(t('reportAirway') + ': ' + aw.map(e => {
+        const a = AIRWAYS.find(x => x.id === e.airwayId);
+        return a ? L(a.label) : '';
+      }).join(' / '));
+    }
+    if (ac.length) {
+      lines.push(t('reportAccess') + ': ' + ac.map(e => {
+        const a = ACCESSES.find(x => x.id === e.accessId);
+        return a ? L(a.label) : '';
+      }).join(' / '));
+    }
+  }
+
+  lines.push('');
+  lines.push(t('reportTimeline') + ':');
+  state.log.slice().sort((a, b) => a.t - b.t).forEach(e => {
+    const i = entryInfo(e);
+    const off = '\u200E+' + mmss(e.t - state.arrestAt);
+    lines.push('  ' + clockOf(e.t) + ' (' + off + ')  ' + i.title + (i.detail ? ' — ' + i.detail : ''));
+  });
+
+  return lines.join('\n');
+}
+
+function renderReport() {
+  const box = $('#reportBox');
+  box.textContent = buildReport();
+
+  const endBtn = $('#endBtn');
+  if (!state) {
+    endBtn.textContent = t('endCpr');
+    endBtn.onclick = null;
+    return;
+  }
+  if (state.endedAt) {
+    endBtn.textContent = t('resumeCpr');
+    endBtn.onclick = resumeCase;
+  } else {
+    endBtn.textContent = t('endCpr');
+    endBtn.onclick = endCaseModal;
+  }
+}
+
+/* ============================================================
+   RENDER — VISIBILITY & ALL
+   ============================================================ */
+function renderVisibility() {
+  const has = !!state;
+  $('#startCard').classList.toggle('hidden', has);
+  $('#cycleCard').classList.toggle('hidden', !has);
+  $('#quickGrid').classList.toggle('hidden', !has);
+  $('#newCprFab').classList.toggle('hidden', !has);
+}
+
+function renderAll() {
+  applyI18nStatic();
+  renderVisibility();
+  renderHeader();
+  renderQuick();
+  renderCycle();
+  renderLastEvents();
+  renderMeds();
+  renderTimeline();
+  renderCauses();
+  renderLearn();
+  renderReport();
+}
+
+/* ============================================================
+   MEDICATION ALERTS (SOUND + VISUAL)
+   ============================================================ */
+function checkMedAlerts(now) {
+  if (!state || state.endedAt) return;
+  DRUGS.forEach(d => {
+    if (!d.interval) return;
+    const evs = state.log.filter(e => e.type === 'med' && e.drugId === d.id);
+    if (!evs.length) { delete alertTimes[d.id]; return; }
+    const last = evs[evs.length - 1];
+    const [mn] = d.interval;
+    const readyAt = last.t + mn * 60000;
+    if (now < readyAt) { delete alertTimes[d.id]; return; }
+    const lastAlert = alertTimes[d.id] || 0;
+    if (now - lastAlert >= ALERT_INTERVAL) {
+      alertTimes[d.id] = now;
+      beep();
+    }
+  });
+}
+
+/* ============================================================
+   TICK
+   ============================================================ */
+function tick() {
+  const now = Date.now();
+  $('#nowClock').textContent = clockOf(now);
+  if (!state) return;
+  renderHeader(now);
+  if (activeTab === 'dash') {
+    renderCycle(now);
+    updateQuickDue(now);
+  }
+  if (activeTab === 'meds') refreshMeds(now);
+  checkMedAlerts(now);
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function switchTab(name) {
+  activeTab = name;
+  $$('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === name));
+  $$('.tabbar-row button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  if (!state && name !== 'learn') return;
+  if (name === 'dash')   { renderQuick(); renderCycle(); renderLastEvents(); }
+  if (name === 'learn')  { renderLearn(); }
+  if (name === 'meds')   { renderMeds(); }
+  if (name === 'events') { renderTimeline(); renderCauses(); }
+  if (name === 'report') { renderReport(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   BINDINGS
+   ============================================================ */
+function bindUI() {
+  $$('.tabbar-row button').forEach(b => {
+    b.addEventListener('click', () => switchTab(b.dataset.tab));
+  });
+
+  $('#langBtn').addEventListener('click', langModal);
+  $('#soundBtn').addEventListener('click', toggleSound);
+  $('#startPromptBtn').addEventListener('click', startModal);
+
+  $('#quickGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-q]');
+    if (!b || !state) return;
+    const q = b.dataset.q;
+    if (q === 'shock')  shockModal();
+    if (q === 'epi')    addMed('epi');
+    if (q === 'amio')   addMed('amio');
+    if (q === 'rhythm') rhythmModal();
+    if (q === 'airway') airwayModal();
+    if (q === 'access') accessModal();
+  });
+
+  $('#newCycleBtn').addEventListener('click', () => {
+    if (!state) return requireState();
+    newCycle(false);
+  });
+
+  $('#medList').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b || !state) return;
+    const id = b.dataset.drug;
+    if (b.dataset.act === 'add')  addMed(id);
+    if (b.dataset.act === 'undo') undoLastMed(id);
+  });
+
+  $('#customMedBtn').addEventListener('click', () => {
+    if (!state) return requireState();
+    const inp = $('#customMed');
+    const v = inp.value.trim();
+    if (!v) return;
+    pushLog({ type: 'med', drugId: 'custom_' + uid(), name: v, dose: '' });
+    inp.value = '';
+    renderAll();
+    toast(t('toastLogged', { name: v }));
+  });
+  $('#customMed').addEventListener('keydown', e => {
+    if (e.key === 'Enter') $('#customMedBtn').click();
+  });
+
+  $('#noteBtn').addEventListener('click', () => {
+    const inp = $('#noteInput');
+    addNote(inp.value);
+    inp.value = '';
+  });
+  $('#noteInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') $('#noteBtn').click();
+  });
+
+  $('#causes').addEventListener('click', e => {
+    const c = e.target.closest('[data-cause]');
+    if (!c || !state) return;
+    const id = c.dataset.cause;
+    state.causes[id] = !state.causes[id];
+    save(); renderCauses();
+  });
+
+  $('#timeline').addEventListener('click', e => {
+    const b = e.target.closest('[data-del]');
+    if (!b || !state) return;
+    deleteLog(b.dataset.del);
+  });
+
+  $('#copyBtn').addEventListener('click', async () => {
+    const txt = $('#reportBox').textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast(t('toastCopied'));
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(t('toastCopied')); }
+      catch (_) { toast(t('toastCopyFailed')); }
+      ta.remove();
+    }
+  });
+
+  $('#endBtn').addEventListener('click', () => {
+    if (!state) return requireState();
+    if (state.endedAt) resumeCase(); else endCaseModal();
+  });
+
+  $('#resetBtn').addEventListener('click', () => {
+    confirmModal(t('newCaseModalTitle'), t('newCaseModalText'), () => {
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      state = null;
+      Object.keys(alertTimes).forEach(k => delete alertTimes[k]);
+      renderAll();
+      switchTab('dash');
+      startModal();
+    });
+  });
+
+  $('#newCprFab').addEventListener('click', newCprModal);
+
+  $('#modal').addEventListener('click', e => {
+    if (e.target.id === 'modal') closeModal();
+  });
+
+  document.addEventListener('pointerdown', ensureAudio, { passive: true });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init() {
+  try { soundEnabled = localStorage.getItem(LS_SND) !== '0'; } catch (e) {}
+  updateSoundIcon();
+
+  let savedLang = 'fa';
+  try { savedLang = localStorage.getItem(LS_LANG) || 'fa'; } catch (e) {}
+  if (!LANGS.some(l => l.code === savedLang)) savedLang = 'fa';
+  setLang(savedLang);
+
+  bindUI();
+
+  const saved = loadState();
+  if (saved && saved.arrestAt) {
+    state = saved;
+    if (!Array.isArray(state.log)) state.log = [];
+    if (!state.causes) state.causes = {};
+    if (!state.cycleStart) state.cycleStart = state.arrestAt;
+    if (!state.cycles) state.cycles = 1;
+    if (state.outcome === undefined) state.outcome = null;
+    renderAll();
+    switchTab('dash');
+    setTimeout(() => toast(t('toastRestored')), 400);
+  } else {
+    state = null;
+    renderAll();
+    renderLearn();
+  }
+
+  $('#nowClock').textContent = clockOf(Date.now());
+  setInterval(tick, 1000);
+  tick();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+if (document.readyState !== 'loading') init();
+
+})();
+</script>
+</body>
+</html>
